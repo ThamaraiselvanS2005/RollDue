@@ -1,0 +1,14 @@
+node_modules/
+dist/
+RollDue.html
+.env*
+*.log
+*.zip
+*.heic
+*.jpg
+*.jpeg
+*.onnx
+!public/models/face_detection_yunet_2023mar.onnx
+playwright-report/
+test-results/
+.portable/

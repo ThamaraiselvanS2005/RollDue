@@ -1,0 +1,30 @@
+name: Check RollDue
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/journey.js
+      - run: node tests/extra.js
+      - run: node preview.js && node tests/preview.js
+      - run: node tests/portable.js
+      - run: node tests/install.js
+      - run: node tests/recovery.js
+      - run: node tests/migration.js
+      - run: node tests/changes.js
+      - run: node tests/matrix.js
+      - run: node tests/decisions.js
+      - run: node tests/tabs.js
+      - run: node tests/device.js
+      - run: node tests/roundtrip.js

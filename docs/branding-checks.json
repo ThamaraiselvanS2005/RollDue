@@ -1,0 +1,447 @@
+{
+  "checks": [
+    {
+      "portable": false,
+      "mode": "light",
+      "width": 320,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1389,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "34px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": false,
+      "mode": "light",
+      "width": 360,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "34px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": false,
+      "mode": "light",
+      "width": 390,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "37.76px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": false,
+      "mode": "light",
+      "width": 412,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "37.76px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": false,
+      "mode": "light",
+      "width": 768,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "39.936px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": false,
+      "mode": "light",
+      "width": 821,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1389,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "42.692px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": false,
+      "mode": "light",
+      "width": 950,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "45.6px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": false,
+      "mode": "light",
+      "width": 1024,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "47.616px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": false,
+      "mode": "light",
+      "width": 1280,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "59.52px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": false,
+      "mode": "light",
+      "width": 1440,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "64px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": false,
+      "mode": "dark",
+      "width": 320,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1389,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "34px",
+      "button": "rgb(38, 30, 9)"
+    },
+    {
+      "portable": false,
+      "mode": "dark",
+      "width": 360,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "34px",
+      "button": "rgb(38, 30, 9)"
+    },
+    {
+      "portable": false,
+      "mode": "dark",
+      "width": 390,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "37.76px",
+      "button": "rgb(38, 30, 9)"
+    },
+    {
+      "portable": false,
+      "mode": "dark",
+      "width": 412,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "37.76px",
+      "button": "rgb(38, 30, 9)"
+    },
+    {
+      "portable": false,
+      "mode": "dark",
+      "width": 768,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "39.936px",
+      "button": "rgb(38, 30, 9)"
+    },
+    {
+      "portable": false,
+      "mode": "dark",
+      "width": 821,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1389,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "42.692px",
+      "button": "rgb(38, 30, 9)"
+    },
+    {
+      "portable": false,
+      "mode": "dark",
+      "width": 950,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "45.6px",
+      "button": "rgb(38, 30, 9)"
+    },
+    {
+      "portable": false,
+      "mode": "dark",
+      "width": 1024,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "47.616px",
+      "button": "rgb(38, 30, 9)"
+    },
+    {
+      "portable": false,
+      "mode": "dark",
+      "width": 1280,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "59.52px",
+      "button": "rgb(38, 30, 9)"
+    },
+    {
+      "portable": false,
+      "mode": "dark",
+      "width": 1440,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "64px",
+      "button": "rgb(38, 30, 9)"
+    },
+    {
+      "portable": true,
+      "mode": "light",
+      "width": 320,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1389,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "34px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": true,
+      "mode": "light",
+      "width": 390,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "37.76px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": true,
+      "mode": "light",
+      "width": 1280,
+      "theme": "light",
+      "meta": "#886000",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "59.52px",
+      "button": "rgb(255, 255, 255)"
+    },
+    {
+      "portable": true,
+      "mode": "dark",
+      "width": 320,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1389,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "34px",
+      "button": "rgb(38, 30, 9)"
+    },
+    {
+      "portable": true,
+      "mode": "dark",
+      "width": 390,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "37.76px",
+      "button": "rgb(38, 30, 9)"
+    },
+    {
+      "portable": true,
+      "mode": "dark",
+      "width": 1280,
+      "theme": "dark",
+      "meta": "#f6c546",
+      "fonts": [
+        1,
+        1
+      ],
+      "logo": 1802,
+      "over": 0,
+      "collision": false,
+      "heading": "Nunito, system-ui, sans-serif",
+      "size": "59.52px",
+      "button": "rgb(38, 30, 9)"
+    }
+  ],
+  "issues": []
+}

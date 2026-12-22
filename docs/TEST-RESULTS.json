@@ -1,0 +1,568 @@
+{
+  "date": "2026-12-22",
+  "environment": "Linux x64 Node 24.24.0 Playwright Chromium 158.0.8127.0 headless GPU disabled",
+  "deployment": {
+    "url": "https://rolldue.cifera-3832.chatgpt.site",
+    "commit": "d0c8105167a5c50258110035cfbe22c539278667",
+    "status": "succeeded",
+    "ownerOnly": true,
+    "serviceTokenCreated": false,
+    "ownerBrowserTested": false,
+    "initialAnonymousHttp": {
+      "app.webmanifest": 401,
+      "192.png": 401,
+      "/": 401,
+      "sw.js": 401,
+      "index.html": 401,
+      "assets/vision-BEEltpn4.js": 401,
+      "assets/fraunces-latin-600-normal-3aH1UR1I.woff": 401,
+      "512.png": 401,
+      "assets/index-DUEv4XHG.css": 401,
+      "icon.svg": 401,
+      "assets/ort-wasm-simd-threaded-qh98TCA_.wasm": 401,
+      "assets/fraunces-latin-600-normal-BAyo8ngR.woff2": 401,
+      "assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2": 401,
+      "assets/lake-CW7_cmJH.svg": 401,
+      "assets/index-BRgEPCbc.js": 401,
+      "models/face_detection_yunet.txt": 401,
+      "assets/worker-Cf7Ycv1O.js": 401,
+      "models/face_detection_yunet_2023mar.onnx": 401,
+      "assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2": 401,
+      "models/face_recognition_sface.txt": 401
+    },
+    "finalAnonymousHttp": {
+      "/": 401,
+      "/app.webmanifest": 401,
+      "/sw.js": 401
+    },
+    "staticSha256": {
+      "sw.js": "32c867f5086ab492658f103df7a6032773ec18d24add51755553cdbbf68b802a",
+      "192.png": "a01c3f09f444d9662e57ae27b22968e008176bd6ff121d0748ca232b5d35693d",
+      "index.html": "a324b949793020b2e297fdc8ba1ea1d3a8a6d13ef2af85fb1e88632018d0150d",
+      "app.webmanifest": "ba74f259ac1cf872819041f971c2bea93802e4fdff6bc1d85e8196bfb785582b",
+      "512.png": "cf4002104477f378879fb1c8b7303ee52ff1044764f9375b5a7ec88a6e9443cb",
+      "icon.svg": "0b6d55095e4230cb89aded60b91f9a0d124ee2d11e2e98a34902dc1a923e3a57",
+      "assets/index-DUEv4XHG.css": "d27d537cb335ea25aa1e30f74699d4e91428f21b7d6ca685c1e38248779cadfa",
+      "assets/fraunces-latin-600-normal-3aH1UR1I.woff": "3061b9dca9848056fbe9a4ddec9142c88d81756a600d978b001497fbda3689fc",
+      "assets/vision-BEEltpn4.js": "003b1dfcbcd61acc38fc021fa00a85b06924b10a93ac5ca5313708d095fc413c",
+      "assets/ort-wasm-simd-threaded-qh98TCA_.wasm": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+      "assets/lake-CW7_cmJH.svg": "5ce0a29eeb60035d7964d6c986a91091a8b09a01a9fe825316d35ef4adaccff3",
+      "assets/fraunces-latin-600-normal-BAyo8ngR.woff2": "0464a46b3d2fb1870df9062cea4a24f9c59fbfab59c0bb97d9cae59fe2c97329",
+      "assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+      "assets/index-BRgEPCbc.js": "8fee4060dbc6185190c7648f09452e732320dee1b48a82b8e375ecb539705cc8",
+      "assets/worker-Cf7Ycv1O.js": "c99776f59de289aa2ed7387a255006b9547264f3689ccb7358c48f19d637f453",
+      "assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2": "a5d38fe99f930275684999b462c7123faa063d9e44e73b4b241723d884aa0f49",
+      "models/face_detection_yunet.txt": "c83b8120c50ccbd4c4f96edf53141bdd566ebb8f8e9227e415326aa1b1aba958",
+      "models/face_recognition_sface.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "models/face_detection_yunet_2023mar.onnx": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+    }
+  },
+  "logic": {
+    "priorPassed": 38,
+    "priorCoreReproductionsFailed": 2,
+    "passed": 60,
+    "newTests": 22,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "lastExitCodes": {
+      "three": 0,
+      "live": 1,
+      "journey": 0,
+      "decisions": 0,
+      "changes": 0,
+      "roundtrip": 0,
+      "migration": 0,
+      "tabs": 0,
+      "install": 0,
+      "recovery": 0,
+      "device": 0,
+      "extra": 0,
+      "preview": 0,
+      "portable": 0,
+      "download": 0,
+      "transfer": 0,
+      "overnight": 0,
+      "consent": 0,
+      "model": 0,
+      "namewish": 0,
+      "recognition": 0,
+      "matrix": 0,
+      "media": 0,
+      "perf": 0,
+      "finalprivate": 0,
+      "finalinstall": 0,
+      "finalrecovery": 0,
+      "finalovernight": 0,
+      "finalthree": 0,
+      "perf2": 0,
+      "perf3": 0,
+      "stages": 0,
+      "screen": 0
+    },
+    "liveWithTrustedEnvironmentProxy": "pass",
+    "initialIssues": [
+      "Direct isolated browser ERR_EMPTY_RESPONSE",
+      "Private fixture omitted event selection",
+      "Redundant post-cleanup write removed"
+    ],
+    "cookieGatedLocalFixture": true,
+    "physicalAndroid": false,
+    "emulator": false,
+    "simulatedCamera": true,
+    "layout": {
+      "errors": [],
+      "records": [
+        {
+          "state": "welcome",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "create",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "person",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "wish",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "ideas",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "plan",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "quick",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "vision",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "gallery",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "filters",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "viewer",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "export",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "settings",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "nightGallery",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "nightCheck",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "nightPlan",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        },
+        {
+          "state": "resume",
+          "over": [],
+          "zoom": 0,
+          "issues": []
+        }
+      ]
+    }
+  },
+  "recognition": {
+    "digest": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+    "modelBytes": 38696353,
+    "source": "OpenCV Zoo SFace 2021dec",
+    "liveHttp": 200,
+    "certificateChecks": true,
+    "localOfflineWishCorrection": true,
+    "syntheticOnly": true,
+    "independentIdentityAccuracy": null,
+    "results": {
+      "load": 5334.20000000007,
+      "results": [
+        {
+          "id": 0,
+          "ref": 614.5
+        },
+        {
+          "id": 1,
+          "filtered": {
+            "x": 169.00751836227164,
+            "y": 70.49402732571212,
+            "w": 44.57790551331074,
+            "h": 57.776381116703185,
+            "points": [
+              180.95188283920288,
+              93.68582534790039,
+              201.98539924621582,
+              93.56987380981445,
+              191.64830875396729,
+              105.05944621562958,
+              182.820268034935,
+              113.40174293518066,
+              201.0266628265381,
+              112.95097732543945
+            ],
+            "score": 0.9240844680350244
+          }
+        },
+        {
+          "id": 2,
+          "ref": 1300.1000000000931
+        }
+      ],
+      "trials": [
+        {
+          "id": 0,
+          "ms": 579.5999999999767,
+          "positive": {
+            "faces": 1,
+            "guesses": [
+              0
+            ],
+            "ambiguous": 0
+          },
+          "negative": {
+            "faces": 1,
+            "guesses": [],
+            "ambiguous": 1
+          },
+          "ambiguous": {
+            "faces": 1,
+            "guesses": [],
+            "ambiguous": 1
+          }
+        },
+        {
+          "id": 2,
+          "ms": 324.4000000000233,
+          "positive": {
+            "faces": 1,
+            "guesses": [
+              2
+            ],
+            "ambiguous": 0
+          },
+          "negative": {
+            "faces": 1,
+            "guesses": [],
+            "ambiguous": 1
+          },
+          "ambiguous": {
+            "faces": 1,
+            "guesses": [],
+            "ambiguous": 1
+          }
+        }
+      ],
+      "variations": [
+        {
+          "id": 0,
+          "label": "dark",
+          "faces": 1,
+          "guesses": [
+            0
+          ],
+          "ambiguous": 0,
+          "ms": 422
+        },
+        {
+          "id": 0,
+          "label": "rotation",
+          "faces": 1,
+          "guesses": [
+            0
+          ],
+          "ambiguous": 0,
+          "ms": 498
+        },
+        {
+          "id": 0,
+          "label": "obstruction",
+          "faces": 1,
+          "guesses": [
+            0
+          ],
+          "ambiguous": 0,
+          "ms": 317
+        },
+        {
+          "id": 0,
+          "label": "small",
+          "faces": 1,
+          "guesses": [
+            0
+          ],
+          "ambiguous": 0,
+          "ms": 484
+        },
+        {
+          "id": 2,
+          "label": "dark",
+          "faces": 1,
+          "guesses": [
+            2
+          ],
+          "ambiguous": 0,
+          "ms": 619
+        },
+        {
+          "id": 2,
+          "label": "rotation",
+          "faces": 1,
+          "guesses": [
+            2
+          ],
+          "ambiguous": 0,
+          "ms": 559
+        },
+        {
+          "id": 2,
+          "label": "obstruction",
+          "faces": 1,
+          "guesses": [
+            2
+          ],
+          "ambiguous": 0,
+          "ms": 524
+        },
+        {
+          "id": 2,
+          "label": "small",
+          "faces": 1,
+          "guesses": [
+            2
+          ],
+          "ambiguous": 0,
+          "ms": 463
+        }
+      ],
+      "grouped": {
+        "faces": 2,
+        "guesses": [
+          2,
+          0
+        ],
+        "ambiguous": 0
+      }
+    }
+  },
+  "performance": {
+    "units": "ms except storage and heap in bytes. peaks is sampled heap and largest 50 ms timer interval.",
+    "photoBatches": [
+      {
+        "n": 20,
+        "comparisonMs": 2180,
+        "medianMs": 1229,
+        "runs": [
+          {
+            "n": 20,
+            "load": 1687,
+            "first": 228,
+            "elapsed": 1229,
+            "peaks": [
+              6564163,
+              118.59999999997672
+            ],
+            "usage": 16569937,
+            "message": "20/20 processed \u00b7 0 duplicates \u00b7 0 failed\nDismiss",
+            "count": "Gallery \u00b7 20",
+            "external": []
+          },
+          {
+            "n": 20,
+            "load": 2887,
+            "first": 1173,
+            "elapsed": 5929,
+            "peaks": [
+              6684651,
+              876.0999999999767
+            ],
+            "usage": 16569997,
+            "message": "20/20 processed \u00b7 0 duplicates \u00b7 0 failed\nDismiss",
+            "count": "Gallery \u00b7 20",
+            "external": []
+          },
+          {
+            "n": 20,
+            "load": 346,
+            "first": 220,
+            "elapsed": 1040,
+            "peaks": [
+              6435969,
+              53.40000000002328
+            ],
+            "usage": 16569997,
+            "message": "20/20 processed \u00b7 0 duplicates \u00b7 0 failed\nDismiss",
+            "count": "Gallery \u00b7 20",
+            "external": []
+          }
+        ]
+      },
+      {
+        "n": 100,
+        "comparisonMs": 9560,
+        "medianMs": 4761,
+        "runs": [
+          {
+            "n": 100,
+            "load": 291,
+            "first": 202,
+            "elapsed": 4761,
+            "peaks": [
+              9173836,
+              139.20000000006985
+            ],
+            "usage": 18925137,
+            "message": "100/100 processed \u00b7 0 duplicates \u00b7 0 failed\nDismiss",
+            "count": "Gallery \u00b7 100",
+            "external": []
+          },
+          {
+            "n": 100,
+            "load": 2139,
+            "first": 334,
+            "elapsed": 9362,
+            "peaks": [
+              9264488,
+              313.4000000000233
+            ],
+            "usage": 18925197,
+            "message": "100/100 processed \u00b7 0 duplicates \u00b7 0 failed\nDismiss",
+            "count": "Gallery \u00b7 100",
+            "external": []
+          },
+          {
+            "n": 100,
+            "load": 519,
+            "first": 289,
+            "elapsed": 4322,
+            "peaks": [
+              8875999,
+              120.90000000002328
+            ],
+            "usage": 18925197,
+            "message": "100/100 processed \u00b7 0 duplicates \u00b7 0 failed\nDismiss",
+            "count": "Gallery \u00b7 100",
+            "external": []
+          }
+        ]
+      },
+      {
+        "n": 350,
+        "comparisonMs": 38660,
+        "medianMs": 11668,
+        "runs": [
+          {
+            "n": 350,
+            "load": 370,
+            "first": 195,
+            "elapsed": 10466,
+            "peaks": [
+              18017868,
+              104.79999999993015
+            ],
+            "usage": 42355152,
+            "message": "350/350 processed \u00b7 0 duplicates \u00b7 0 failed\nDismiss",
+            "count": "Gallery \u00b7 350",
+            "external": []
+          },
+          {
+            "n": 350,
+            "load": 886,
+            "first": 864,
+            "elapsed": 22600,
+            "peaks": [
+              18810404,
+              433.4000000000233
+            ],
+            "usage": 26334861,
+            "message": "350/350 processed \u00b7 0 duplicates \u00b7 0 failed\nDismiss",
+            "count": "Gallery \u00b7 350",
+            "external": []
+          },
+          {
+            "n": 350,
+            "load": 221,
+            "first": 208,
+            "elapsed": 11668,
+            "peaks": [
+              18778130,
+              193.30000000004657
+            ],
+            "usage": 26330765,
+            "message": "350/350 processed \u00b7 0 duplicates \u00b7 0 failed\nDismiss",
+            "count": "Gallery \u00b7 350",
+            "external": []
+          }
+        ]
+      }
+    ],
+    "landscapes": {
+      "count": 5,
+      "bytes": 9609905,
+      "first": 861,
+      "elapsed": 962,
+      "unrelatedGroups": 0,
+      "duplicateMs": 252,
+      "zip": 119
+    }
+  },
+  "limitations": [
+    "Owner session and Android device pending",
+    "No independent consented multi-session data",
+    "Unencrypted exports and device-local data",
+    "Shared-host timing variance"
+  ]
+}

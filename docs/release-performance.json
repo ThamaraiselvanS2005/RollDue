@@ -1,0 +1,44 @@
+[
+  {
+    "n": 20,
+    "load": 1687,
+    "first": 228,
+    "elapsed": 1229,
+    "peaks": [
+      6564163,
+      118.59999999997672
+    ],
+    "usage": 16569937,
+    "message": "20/20 processed · 0 duplicates · 0 failed\nDismiss",
+    "count": "Gallery · 20",
+    "external": []
+  },
+  {
+    "n": 100,
+    "load": 291,
+    "first": 202,
+    "elapsed": 4761,
+    "peaks": [
+      9173836,
+      139.20000000006985
+    ],
+    "usage": 18925137,
+    "message": "100/100 processed · 0 duplicates · 0 failed\nDismiss",
+    "count": "Gallery · 100",
+    "external": []
+  },
+  {
+    "n": 350,
+    "load": 370,
+    "first": 195,
+    "elapsed": 10466,
+    "peaks": [
+      18017868,
+      104.79999999993015
+    ],
+    "usage": 42355152,
+    "message": "350/350 processed · 0 duplicates · 0 failed\nDismiss",
+    "count": "Gallery · 350",
+    "external": []
+  }
+]

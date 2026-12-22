@@ -1,0 +1,125 @@
+{
+  "errors": [],
+  "records": [
+    {
+      "state": "welcome",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "create",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "emptyWishlist",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "person",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "wish",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "ideas",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "plan",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "quick",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "lastMinute",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "smart",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "vision",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "gallery",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "filters",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "viewer",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "export",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "settings",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "nightGallery",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "nightCheck",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "nightPlan",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    },
+    {
+      "state": "resume",
+      "over": [],
+      "zoom": 0,
+      "issues": []
+    }
+  ]
+}
