@@ -1,12 +1,14 @@
 # RollDue
 
+[![Check RollDue](https://github.com/ThamaraiselvanS2005/RollDue/actions/workflows/check.yml/badge.svg)](https://github.com/ThamaraiselvanS2005/RollDue/actions/workflows/check.yml) · [Releases](https://github.com/ThamaraiselvanS2005/RollDue/releases)
+
 [Marigold update and test coverage](docs/BRANDING.md) · [Nunito licence](docs/licenses/Nunito-OFL.txt)
 
-The supplied RollDue logos and their derivatives in branding/ remain separate from the code licence. The originals are included for reference. The app uses the transparent WebP variants and the installation assets in public/.
+The supplied RollDue logos and their derivatives in branding/ remain separate from the code licence. The two supplied illustrations are included as application assets; do not assume they are licensed for unrelated reuse. The originals are included for reference. The app uses the transparent WebP variants and the installation assets in public/.
 
 **Know which photos you still need before everyone leaves.**
 
-RollDue is a local-first event photo companion. Make a wishlist, check selected pictures against it, plan the next few shots and follow up with friends who have copies. The same event stays available throughout the workflow. The local app needs no account or API key. The private deployment uses ChatGPT sign-in. Events stay on each device.
+RollDue is a local-first event photo companion. Make a wishlist, check selected pictures against it, plan the next few shots and follow up with friends who have copies. The same event stays available throughout the workflow. The local app needs no account or API key. Events stay on each device. The existing owner-only deployment remains separate from the public source repository.
 
 ![Desktop home](docs/screens/RollDue-Desktop-Light.png)
 
@@ -14,7 +16,7 @@ RollDue is a local-first event photo companion. Make a wishlist, check selected 
 
 To generate the portable preview, run `npm ci --ignore-scripts`, `npm run build`, then `node preview.js`. Open **RollDue.html** in a modern desktop browser for an offline file preview. The file contains the interface, worker, detector and compressed WASM runtime. Storage, camera and model downloads depend on browser permissions on file URLs. Use a recent Chromium browser with DecompressionStream support. Only the hosted build supports installation and service worker updates. Keep a backup before closing a file preview. Currently open and temporary events do not automatically transfer between origins or devices.
 
-For a source checkout, use Node.js 24, run `npm ci --ignore-scripts` and `npm run build`, then start the production build from the project directory. A packaged release can start directly.
+For a source checkout, use Node.js 24, run `npm ci --ignore-scripts` and `npm run build`, then start the production build from the project directory. A packaged build containing dist/ can start directly.
 
 ```sh
 node serve.js
@@ -34,6 +36,8 @@ Open [the local app](http://127.0.0.1:4173/). Keep the terminal open while using
 ## Android installation and hosting
 
 Use a dedicated HTTPS origin you control to serve the entire contents of dist. No server-side application is required. Keep relative paths and the service worker scope intact. Serve WASM as application/wasm and the manifest as application/manifest+json. Use the CSP in serve.js. Revalidate sw.js and the HTML on each request. Avoid third-party analytics and URL rewriting of missing assets. The hosted app has a separate origin from the HTML file. See the [Android worksheet](docs/RollDue-Android-Testing.pdf).
+
+For private or sensitive events, use a dedicated origin with no unrelated websites or scripts. Paths on a shared host do not provide separate browser-storage security boundaries.
 
 On Android open your hosted HTTPS address in Chrome. Let the first online load finish. Choose Install app or Add to Home screen in the browser menu, or use the prompt in Settings when available. Open once, close and reopen offline to verify caching. A file URL or a Windows loopback address on another device cannot install this PWA. This archive contains no APK. Updates wait for old tabs to close. Export temporary sessions first.
 

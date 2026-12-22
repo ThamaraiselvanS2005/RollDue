@@ -126,7 +126,7 @@ await p
   .setInputFiles([
     "public/512.png",
     "public/192.png",
-    "docs/screens/home390.png",
+    "docs/screens/RollDue-Mobile-Light.png",
   ]);
 await p.getByText(/3\/3 processed/).waitFor();
 await click("Dismiss");

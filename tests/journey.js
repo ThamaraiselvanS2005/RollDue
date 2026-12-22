@@ -145,7 +145,7 @@ try {
     .filter({ hasText: "Requested" })
     .last()
     .locator("input[type=file]")
-    .setInputFiles("docs/screens/home390.png");
+    .setInputFiles("docs/screens/RollDue-Mobile-Light.png");
   await dialog.waitFor();
   for (let n of ["Meera", "Arun"]) await click(n, dialog);
   await txt("Other or uncertain people appear").click();
@@ -163,7 +163,7 @@ try {
   await txt("College Farewell").waitFor();
   await click("Memories");
   await p.locator("dialog .wide").first().click();
-  await click("home390.png");
+  await click("RollDue-Mobile-Light.png");
   assert.equal(await btn("Favourite").getAttribute("aria-pressed"), "true");
   await close();
   await click("Export");
