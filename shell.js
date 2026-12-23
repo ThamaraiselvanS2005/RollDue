@@ -4,7 +4,7 @@ const urls = [
   "./",
   ...fs
     .readdirSync("dist", { recursive: true })
-    .filter((x) => fs.statSync("dist/" + x).isFile() && x !== "sw.js")
+    .filter((x) => fs.statSync("dist/" + x).isFile() && x !== "sw.js" && x !== "_headers")
     .map((x) => "./" + x.replaceAll("\\", "/")),
 ];
 fs.writeFileSync(

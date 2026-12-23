@@ -33,6 +33,21 @@ Open [the local app](http://127.0.0.1:4173/). Keep the terminal open while using
 5. If a friend took it, choose **Taken on another phone** and record the owner. Review or edit the request before sharing. When it arrives choose **Attach received photo**, confirm tags and any moment, then **Confirm received copy**. A wrong attachment can be unlinked. The recorded historical shot remains separate.
 6. In **Memories**, find groups of similar pictures, favourite a shot, choose a cover or set a manual album on a selection. Export selected files, favourites or matches by wish. Use **Print or save PDF** for the checklist where your browser supports it.
 
+## Cloudflare Pages deployment
+
+Import this repository in Cloudflare Pages using the GitHub integration. Select only RollDue when granting repository access. Use the following settings.
+
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Framework preset | None |
+| Root directory | Repository root |
+| Build command | `npm test && npm run build` |
+| Output directory | `dist` |
+| Node.js | 24, pinned in `.node-version` |
+
+No application secrets are required. Pages reads the headers in `public/_headers` at deployment. Open the assigned HTTPS URL in a signed-out browser and check installation and offline reopening before sharing it. Use the production URL consistently. A new domain has separate browser storage. Export an Event ZIP from the old address and import it at the new one to transfer an event.
+
 ## Android installation and hosting
 
 Use a dedicated HTTPS origin you control to serve the entire contents of dist. No server-side application is required. Keep relative paths and the service worker scope intact. Serve WASM as application/wasm and the manifest as application/manifest+json. Use the CSP in serve.js. Revalidate sw.js and the HTML on each request. Avoid third-party analytics and URL rewriting of missing assets. The hosted app has a separate origin from the HTML file. See the [Android worksheet](docs/RollDue-Android-Testing.pdf).
