@@ -55,6 +55,26 @@ try {
       });
       assert.equal((await p.goto(url)).status(), 200);
       await p.getByText("No events yet").waitFor();
+      if (process.env.GITHUB_REPOSITORY === "ThamaraiselvanS2005/RollDue") {
+        const canonical = await p
+          .locator('link[rel="canonical"]')
+          .getAttribute("href");
+        assert.equal(
+          canonical,
+          "https://thamaraiselvans2005.github.io/RollDue/",
+        );
+        assert.equal(await p.locator('meta[name="robots"]').count(), 0);
+        assert.equal(
+          await p.locator('meta[property="og:image"]').getAttribute("content"),
+          canonical + "preview.jpg",
+        );
+        const preview = await ctx.request.get(url + "preview.jpg");
+        assert.equal(preview.status(), 200);
+        assert.equal(
+          (await preview.body()).length,
+          readFileSync("docs/screens/desktop.jpg").length,
+        );
+      }
       const click = (name) =>
         p.getByRole("button", { name, exact: true }).first().click();
       await click("Plan an Event");
@@ -78,6 +98,7 @@ try {
         };
       });
       assert.equal(cache.scope, url);
+      assert.ok(!cache.urls.includes(url + "preview.jpg"));
       assert.ok(cache.urls.every((s) => s.startsWith(url)));
       for (const ext of [
         ".wasm",

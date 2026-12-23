@@ -1,6 +1,9 @@
 {
   "name": "RollDue",
   "short_name": "RollDue",
+  "description": "Plan group shots before people leave and track copies from friends, even offline.",
+  "categories": ["photography", "productivity"],
+  "lang": "en",
   "scope": "./",
   "start_url": "./",
   "background_color": "#FAF8F1",

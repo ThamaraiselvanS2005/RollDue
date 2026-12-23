@@ -112,8 +112,7 @@ export async function backup(e, kind, progress = () => {}, signal) {
   await archive(files, "RollDue");
 }
 export async function restore(f) {
-  if (f.size > 768 * 1024 ** 2)
-    throw Error("Too large");
+  if (f.size > 768 * 1024 ** 2) throw Error("Too large");
   let files = f.name.toLowerCase().endsWith(".zip")
     ? unzipSync(new Uint8Array(await f.arrayBuffer()), {
         filter: archiveFilter(),
