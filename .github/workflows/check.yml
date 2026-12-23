@@ -24,6 +24,9 @@ jobs:
       - run: node tests/illustrations.js
       - run: node tests/brand.js
       - run: node tests/install.js
+      - run: node tests/private.js
+      - run: node tests/overnight.js
+      - run: node tests/three.js
       - run: node tests/recovery.js
       - run: node tests/migration.js
       - run: node tests/changes.js
