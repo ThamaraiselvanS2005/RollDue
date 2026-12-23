@@ -984,6 +984,9 @@ export function CameraView() {
   );
 }
 export function Export() {
+  const checking = useRef(null),
+    [progress, showProgress] = useState("");
+  useEffect(() => () => checking.current?.abort(), []);
   let { e, m, notify, exported, backupNote } = useApp(),
     [filter, F] = useState(m.ids?.length ? "Selected" : "Favourites"),
     [original, O] = useState(false),
@@ -1034,17 +1037,27 @@ export function Export() {
     } catch (err) {
       notify(
         err.name === "AbortError"
-          ? "Share cancelled"
+          ? "Operation cancelled"
           : err.message?.startsWith("This backup")
             ? err.message
             : "Export failed. Try fewer photos or another browser.",
       );
     } finally {
+      checking.current = null;
+      showProgress("");
       D(false);
     }
   }
   return (
     <Modal title="Export and backup">
+      {progress && (
+        <div className="row">
+          <span role="status">{progress}</span>
+          {checking.current && (
+            <B onClick={() => checking.current?.abort()}>Cancel backup</B>
+          )}
+        </div>
+      )}
       <Field
         label="Photos"
         value={filter}
@@ -1134,7 +1147,21 @@ export function Export() {
             key={k}
             onClick={() =>
               run(async () => {
-                await backup(e, k);
+                const abort = new AbortController();
+                checking.current = abort;
+                await backup(
+                  e,
+                  k,
+                  (i, n) => {
+                    if (!n) checking.current = null;
+                    showProgress(
+                      n
+                        ? "Checking backup " + i + " of " + n
+                        : "Preparing ZIP…",
+                    );
+                  },
+                  abort.signal,
+                );
                 if (k === "Event") exported(e);
               })
             }

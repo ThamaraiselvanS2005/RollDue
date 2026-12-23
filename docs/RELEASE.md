@@ -9,7 +9,7 @@ The new guided farewell demo uses no account or personal uploads. Friend receipt
 ## Upgrade, restore and recovery
 
 1. Save temporary work first. Export an Event ZIP per event. Verify it by importing in a separate profile. Keep earlier backups and originals.
-2. The database remains rolldue v3. No manual conversion is needed on the same origin. Older inline media migrate during a successful edit. Old ZIPs without the new manifest still receive structural, image decoding and original digest checks where applicable.
+2. The database remains rolldue v3. No manual conversion is needed on the same origin. You can cancel during the checksum phase before the ZIP is written. Older inline media migrate during a successful edit. Old ZIPs without the new manifest still receive structural, image decoding and original digest checks where applicable.
 3. After an update close all app windows and reopen. For a different origin, import from Home. A restore always creates a distinct event. A matching date and title trigger an additional warning. Temporary restores still disappear on reload.
 4. During interrupted imports, reopen the saved event, compare the gallery against your originals and reselect the batch. Exact bytes are deduplicated. Allow one editing tab. Reload on a conflict. Back up before deleting an event. Undo is limited to the last eligible edit.
 5. ZIP restore requires an uncompressed RollDue archive up to 768 MiB and 100 MiB per entry. RAM may run out sooner. Keep originals separately and use previews for large collections. Never overwrite a good backup with an unverified download.

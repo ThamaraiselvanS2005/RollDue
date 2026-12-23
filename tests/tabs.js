@@ -32,6 +32,29 @@ await two.reload();
 await click(two, "Edit plan");
 await two.getByLabel("First availability").waitFor();
 assert.equal(await two.getByLabel("Second availability").count(), 0);
+// Simulate an interrupted write without consuming actual device storage.
+await two.evaluate(() => {
+  const put = IDBObjectStore.prototype.put;
+  IDBObjectStore.prototype.put = function (...args) {
+    if (this.name === "events") {
+      IDBObjectStore.prototype.put = put;
+      throw new DOMException("Test quota", "QuotaExceededError");
+    }
+    return put.apply(this, args);
+  };
+});
+await click(two, "Add person");
+await two.getByLabel("Name or unique nickname").fill("Unsaved");
+await click(two, "Save person");
+await two
+  .getByText(/Storage full/)
+  .first()
+  .waitFor();
+await two.reload();
+await click(two, "Edit plan");
+await two.getByLabel("First availability").waitFor();
+assert.equal(await two.getByLabel("Unsaved availability").count(), 0);
+console.log("PASS quota interruption retains last committed event");
 one.on("dialog", (d) => d.accept());
 await click(one, "Settings");
 await click(one, "Clear all personal data");

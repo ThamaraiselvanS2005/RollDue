@@ -48,7 +48,7 @@ export function plan(e) {
 export function archive(files, name) {
   return streamArchive(files, name, download);
 }
-export async function backup(e, kind) {
+export async function backup(e, kind, progress = () => {}, signal) {
   let data = structuredClone(kind === "Plan" ? plan(e) : e),
     files = [],
     full = kind === "Event";
@@ -65,7 +65,12 @@ export async function backup(e, kind) {
         item[k] = full ? key : null;
       }
   }
-  let json = JSON.stringify({ format: "RollDue/2", kind, data });
+  let json = JSON.stringify({
+    format: "RollDue/2",
+    kind,
+    data,
+    integrity: full ? "sha256" : undefined,
+  });
   if (!full)
     return download(
       new Blob([json], { type: "application/json" }),
@@ -86,7 +91,14 @@ export async function backup(e, kind) {
     );
   // Sequential reads bound additional working memory to one entry.
   const hashes = {};
-  for (const [key, blob] of files) hashes[key] = await digest(blob);
+  let done = 0;
+  for (const [key, blob] of files) {
+    signal?.throwIfAborted();
+    progress(++done, files.length);
+    hashes[key] = await digest(blob);
+  }
+  signal?.throwIfAborted();
+  progress(0, 0);
   const manifest = new Blob([JSON.stringify(hashes)]);
   if (
     manifest.size +
@@ -124,6 +136,7 @@ export async function restore(f) {
     format,
     data: e,
     kind,
+    integrity,
   } = JSON.parse(
     files ? new TextDecoder().decode(files["event.json"]) : await f.text(),
   );
@@ -134,6 +147,11 @@ export async function restore(f) {
     !["Plan", "Metadata", "Event"].includes(kind)
   )
     throw Error("Choose a RollDue backup or plan");
+  if (
+    integrity !== undefined &&
+    (integrity !== "sha256" || !files?.["checksums.json"])
+  )
+    throw Error("Incomplete backup");
   if (kind === "Event" && !files) throw Error("Missing archive");
   if (
     !Array.isArray(e.saved) ||

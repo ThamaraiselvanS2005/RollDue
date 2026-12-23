@@ -45,6 +45,7 @@ for (let buf of pics) {
     img = {
       id,
       name: "same-name.png",
+      album: "Day one",
       tags: a.need,
       review: true,
       extra: false,
@@ -110,6 +111,12 @@ altered["event.json"] = new TextEncoder().encode(
 );
 await p.reload();
 await p.getByText("All relationships", { exact: true }).first().waitFor();
+const missing = unzipSync(new Uint8Array(copy));
+delete missing["checksums.json"];
+await submit(missing);
+await p.getByText(/Cannot restore/).waitFor();
+await p.reload();
+await p.getByText("All relationships", { exact: true }).first().waitFor();
 await submit(altered);
 await p.getByText(/Cannot restore/).waitFor();
 await p.locator("input[type=file]").first().setInputFiles({
@@ -157,6 +164,7 @@ for (let x of events) {
   assert.deepEqual(x.wishes[2].accept, r.accept);
   assert.equal(x.wishes[2].ref, m.id);
   for (let img of x.photos) {
+    assert.equal(img.album, "Day one");
     assert.ok(img.star);
     for (let key of ["file", "thumb", "preview"])
       assert.equal(img[key], img.id);

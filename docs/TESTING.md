@@ -18,7 +18,7 @@ Use a POSIX shell for the environment assignments. See [the complete CI sequence
 
 ## Baseline and candidate, 23 December 2026
 
-Baseline main d9aac78 passed 60 unit tests and the local subpath test. It displayed Received beside a zero-item gallery after marking a friend's photo received, and did not mark a missing event title invalid. Candidate tests cover the distinction, duplicate reports, removal history, tampered metadata, focus, demo reset, preserved real events and backup restore.
+Baseline main d9aac78 passed 60 unit tests and the local subpath test. It displayed Received beside a zero-item gallery after marking a friend's photo received, and did not mark a missing event title invalid. Candidate tests cover the distinction, duplicate reports, removal history, altered metadata, missing checksums, album retention, simulated quota failures, focus, demo reset, preserved real events and backup restore.
 
 The local candidate passed 64 unit tests. Accessibility checks include axe rules for WCAG A and AA through 2.2, keyboard activation, Escape, invalid-field focus, reduced motion, layout overflow at ten widths from 320 to 1920 and 200% root font size at 320. The two matrix runs each covered 20 states and found no flagged violations or horizontal overflow. This is automated evidence, not certification. Manual TalkBack, switch access, physical Android and human usability remain open. The separate Prism app was not used.
 

@@ -42,11 +42,12 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           mkdir candidate
-          zip -qr candidate/RollDue-web.zip dist serve.js package.json Start-RollDue.cmd README.md LICENSE docs/licenses docs/MODELS.md
+          zip -qr candidate/RollDue-web.zip dist serve.js package.json Start-RollDue.cmd README.md LICENSE PRIVACY.md SECURITY.md SUPPORT.md CHANGELOG.md docs/licenses docs/MODELS.md docs/NOTICES.md docs/RELEASE.md docs/ANDROID.md
           cp RollDue.html candidate/
           cd candidate
           sha256sum RollDue.html RollDue-web.zip > SHA256SUMS
           sha256sum -c SHA256SUMS
+          cat SHA256SUMS
       - uses: actions/upload-artifact@v7
         if: github.event_name != 'pull_request'
         with:
