@@ -411,6 +411,33 @@ function App() {
             )}
           </div>
         )}
+        {demo && ready && e && (
+          <aside className="demoFeedback" aria-label="Demo feedback">
+            <strong>Was the next step clear?</strong>
+            <p>
+              {page === "Plan"
+                ? "Can you find out which friend is leaving soon?"
+                : page === "Check"
+                  ? "Try 1 min. Which photo would you take first?"
+                  : "Which photo is still with a friend? Which one arrived outside RollDue?"}
+            </p>
+            {online ? (
+              <a
+                href="https://github.com/ThamaraiselvanS2005/RollDue/issues/new?template=demo.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Give demo feedback on GitHub (new tab)
+              </a>
+            ) : (
+              <p>Reconnect to give feedback on GitHub.</p>
+            )}
+            <small>
+              GitHub issues are public. Use the fictional example only. Leave
+              out personal details and photos.
+            </small>
+          </aside>
+        )}
       </main>
       {Dialog &&
         (!m.edit || e) &&
