@@ -71,7 +71,17 @@ export function validate(e) {
     )
       fail();
   }
-  for (let r of e.requests) check(r);
+  for (let r of e.requests) {
+    check(r);
+    if (
+      (r.label != null && typeof r.label !== "string") ||
+      (r.description != null && typeof r.description !== "string") ||
+      ["removedCopy", "beforeRemoval", "received", "beforeReceipt"].some(
+        (k) => r[k] != null && typeof r[k] !== "boolean",
+      )
+    )
+      fail();
+  }
   for (let w of e.wishes) {
     if (
       typeof w.title !== "string" ||

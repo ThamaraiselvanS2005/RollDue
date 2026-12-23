@@ -16,6 +16,8 @@ export function reconcile(r, p, same) {
     r.asset = p.id;
     delete r.inactive;
     if (r.kind !== "manual") {
+      r.beforeRemoval = !!r.removedCopy;
+      delete r.removedCopy;
       r.beforeReceipt = !!r.received;
       r.received = true;
     }
@@ -27,6 +29,9 @@ export function unlink(r) {
   delete r.inactive;
   if (r.kind !== "manual") {
     r.received = !!r.beforeReceipt;
+    if (r.beforeRemoval) r.removedCopy = true;
+    else delete r.removedCopy;
+    delete r.beforeRemoval;
     delete r.beforeReceipt;
   }
 }
@@ -53,6 +58,10 @@ export function detach(e, id, removed = e.photos.find((p) => p.id === id)) {
         const invalid =
           r.inactive || w.retired?.some((k) => root(k) === root(r.id));
         unlink(r);
+        if (r.kind !== "manual" && !r.received) {
+          r.received = true;
+          r.removedCopy = true;
+        }
         r.asset = id;
         r.inactive = !!invalid;
       }

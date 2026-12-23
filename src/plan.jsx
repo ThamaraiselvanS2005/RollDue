@@ -1,6 +1,7 @@
 import gardenParty from "./illustrations/RollDue-05-Garden-Party.webp";
 import { dayFor, at } from "./timing";
 import { withdraw } from "./evidence";
+import { Inventory } from "./Inventory";
 import React from "react";
 import { Lightbulb, Pencil, Users } from "lucide-react";
 import {
@@ -9,6 +10,7 @@ import {
   useForm,
   Tags,
   Field,
+  invalid,
   Tick,
   Modal,
   Pick,
@@ -99,6 +101,7 @@ export function Plan() {
     [f, F] = useState("All wishes");
   return (
     <>
+      <Inventory event={e} />
       <People />
       <div className="row between">
         <h2>Photo wishlist</h2>
@@ -264,11 +267,22 @@ export function Editor() {
   }
   async function submit() {
     if (!(person ? d.name : d.title)?.trim())
-      return notify("Enter a name or title.");
+      return invalid(
+        person
+          ? "Name or unique nickname"
+          : event
+            ? "Event name"
+            : "Wish title",
+        person
+          ? "Enter a name or nickname."
+          : event
+            ? "Enter an event name."
+            : "Enter a wish title.",
+      );
     if (event) {
       if (batchStatus.busy && edit && e.mode !== d.mode)
         return notify("Finish importing before changing storage.");
-      if (!d.date) return notify("Check the date and times.");
+      if (!d.date) return invalid("Date", "Choose the event date.");
       if (
         d.end &&
         d.endDay != null &&
@@ -320,7 +334,10 @@ export function Editor() {
           p.name.trim().toLowerCase() === d.name.trim().toLowerCase(),
       )
     )
-      return notify("Add a label to tell them apart, like Arun (class).");
+      return invalid(
+        "Name or unique nickname",
+        "Use a unique name, like Arun (class).",
+      );
     if (
       person &&
       d.arrive &&

@@ -2,7 +2,7 @@ import "../serve.js";
 import { launch } from "./browser.js";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
-import { zipSync } from "fflate";
+import { zipSync, unzipSync } from "fflate";
 import assert from "node:assert/strict";
 import { fresh, wish, uid, coverage } from "../src/engine.js";
 import { record, reconcile } from "../src/evidence.js";
@@ -101,16 +101,22 @@ await click("Export");
 let wait = p.waitForEvent("download");
 await click("Event ZIP");
 let copy = fs.readFileSync(await (await wait).path());
+const altered = unzipSync(new Uint8Array(copy));
+assert.ok(altered["checksums.json"]);
+altered["event.json"] = new TextEncoder().encode(
+  new TextDecoder()
+    .decode(altered["event.json"])
+    .replace("All relationships", "Bad relationships"),
+);
 await p.reload();
 await p.getByText("All relationships", { exact: true }).first().waitFor();
-await p
-  .locator("input[type=file]")
-  .first()
-  .setInputFiles({
-    name: "again.zip",
-    mimeType: "application/zip",
-    buffer: copy,
-  });
+await submit(altered);
+await p.getByText(/Cannot restore/).waitFor();
+await p.locator("input[type=file]").first().setInputFiles({
+  name: "again.zip",
+  mimeType: "application/zip",
+  buffer: copy,
+});
 await p.getByText("Photo wishlist").waitFor();
 let events = await p.evaluate(async () => {
   const db = await new Promise((resolve) => {

@@ -62,6 +62,7 @@ const dialogs = {
 };
 function App() {
   let [events, setEvents] = useState([]),
+    [exportsByEvent, markExport] = useState({}),
     [ready, loaded] = useState(false),
     [route, setRoute] = useState({ page: "Home" }),
     [message, msg] = useState(""),
@@ -201,9 +202,17 @@ function App() {
       let data = await restore(file);
       if (
         confirm(
-          "Restore a separate event in " +
+          (eventsRef.current.some(
+            (x) => x.title === data.title && x.date === data.date,
+          )
+            ? "Same name and date found. This may duplicate an event. "
+            : "") +
+            "Existing events will be kept. Restore a separate event in " +
             data.mode +
-            " mode? Only open your own backups.",
+            " mode? Only open your own backups." +
+            (data.mode === "Temporary"
+              ? " This copy disappears on reload."
+              : ""),
         )
       )
         await create(data, "Plan");
@@ -214,6 +223,24 @@ function App() {
     }
   }
   let ctx = {
+    exported: (event) =>
+      markExport((prev) => ({
+        ...prev,
+        [event.id]: {
+          revision: event.rev,
+          updated: event.updated,
+          at: new Date().toLocaleString(),
+        },
+      })),
+    backupNote:
+      e &&
+      exportsByEvent[id] &&
+      exportsByEvent[id].revision === e.rev &&
+      exportsByEvent[id].updated === e.updated
+        ? "ZIP prepared " + exportsByEvent[id].at + " · verify the saved file."
+        : exportsByEvent[id]
+          ? "Changed since last ZIP. Export again."
+          : "No current ZIP verified. Back up before clearing site data.",
     message,
     e,
     events,
@@ -232,7 +259,9 @@ function App() {
     dark,
     theme: () => {
       try {
-        localStorage[location.hostname.endsWith(".github.io") ? "rolldue.theme" : "theme"] = dark ? "light" : "dark";
+        localStorage[
+          location.hostname.endsWith(".github.io") ? "rolldue.theme" : "theme"
+        ] = dark ? "light" : "dark";
       } catch {}
       D(!dark);
     },
@@ -542,7 +571,9 @@ createRoot(document.getElementById("root")).render(<App />);
 
 function safeTheme() {
   try {
-    return localStorage[location.hostname.endsWith(".github.io") ? "rolldue.theme" : "theme"];
+    return localStorage[
+      location.hostname.endsWith(".github.io") ? "rolldue.theme" : "theme"
+    ];
   } catch {
     return null;
   }

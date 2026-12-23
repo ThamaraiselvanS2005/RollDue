@@ -28,6 +28,7 @@ import {
   ChevronRight,
   Camera,
 } from "./ui";
+import { summary } from "./summary";
 import { similar, reason, protect, coverage, queue } from "./engine";
 import { Collect, ImportBar } from "./check";
 import { archive, backup, download } from "./storage";
@@ -62,6 +63,8 @@ export function Gallery() {
     related = new Set(groups.flat()),
     a = React.useMemo(() => e.wishes.map((w) => coverage(e, w)), [e]),
     done = a.filter((v) => v.status === "Taken");
+  const stats = React.useMemo(() => summary(e, a), [e, a]);
+  const { backupNote } = useApp();
   let best = new Set(done.map((v) => v.matches[0]).filter(Boolean));
   let list = e.photos.filter(
     (p) =>
@@ -477,14 +480,31 @@ export function Gallery() {
         <div className="empty">
           {e.photos.length
             ? "No photos match these filters."
-            : "Choose photos above or drop them here."}
+            : stats.outside
+              ? "Received outside RollDue. Attach a copy below to see it here."
+              : "Choose photos above or drop them here."}
         </div>
       )}
-      <details className="eventReport">
+      <details className="eventReport" open={e.status === "Completed"}>
         <summary>
           Event summary · {done.length} of {a.length}{" "}
           {a.length === 1 ? "wish" : "wishes"} taken
         </summary>
+        <p>
+          {stats.taken} of {stats.planned} planned shots · {stats.missing}{" "}
+          wishes open ({stats.optional} optional) · {stats.skipped} skipped
+        </p>
+        <p>
+          {stats.waiting} to collect · {stats.outside} received outside RollDue
+          · {stats.attached} attached from friends · {stats.removed} removed
+          after receipt
+        </p>
+        <p>
+          {stats.stored} stored here · {stats.originals} originals ·{" "}
+          {stats.stored - stats.originals} preview only · {stats.favourites}{" "}
+          favourites
+        </p>
+        <p>{backupNote}</p>
         <p>
           {done.filter((v) => v.matches.some((p) => p.preview)).length} with a
           local image · {a.filter((v) => v.status === "Skipped").length} skipped
@@ -494,9 +514,7 @@ export function Gallery() {
           {e.photos.length} {e.photos.length === 1 ? "photo" : "photos"} ·{" "}
           {e.photos.filter((p) => p.review).length} reviewed ·{" "}
           {e.photos.filter((p) => p.file).length} full size ·{" "}
-          {e.photos.filter((p) => p.star).length} starred ·{" "}
-          {e.requests.filter((r) => r.received).length} received ·{" "}
-          {e.requests.filter((r) => !r.received).length} to collect
+          {e.photos.filter((p) => !p.file && !p.preview).length} unavailable
         </p>
         {e.people
           .filter((p) => p.state !== "Not participating")
@@ -969,7 +987,7 @@ export function CameraView() {
   );
 }
 export function Export() {
-  let { e, m, notify } = useApp(),
+  let { e, m, notify, exported, backupNote } = useApp(),
     [filter, F] = useState(m.ids?.length ? "Selected" : "Favourites"),
     [original, O] = useState(false),
     [busy, D] = useState(false);
@@ -1109,11 +1127,21 @@ export function Export() {
       <p>
         Plan includes names and notes. Metadata adds progress without images.
         Event ZIP includes every stored image, including references and
-        available originals. Keep these files private.
+        available originals. ZIPs are unencrypted. Originals may contain GPS
+        locations. Keep files private. {backupNote}
       </p>
       <div className="row">
         {["Plan", "Metadata", "Event"].map((k) => (
-          <B disabled={busy} key={k} onClick={() => run(() => backup(e, k))}>
+          <B
+            disabled={busy}
+            key={k}
+            onClick={() =>
+              run(async () => {
+                await backup(e, k);
+                if (k === "Event") exported(e);
+              })
+            }
+          >
             {k} {k === "Event" ? "ZIP" : "JSON"}
           </B>
         ))}

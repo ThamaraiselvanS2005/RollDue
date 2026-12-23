@@ -49,7 +49,19 @@ export function B({ children, onClick, icon: I, look = "", title, ...props }) {
     </button>
   );
 }
+export function invalid(label, message) {
+  const el = Array.from(document.querySelectorAll("dialog [aria-label]")).find(
+    (el) => el.getAttribute("aria-label") === label,
+  );
+  if (el) {
+    el.setCustomValidity(message);
+    el.dispatchEvent(new Event("invalid", { cancelable: true }));
+    el.focus();
+  }
+}
 export function Field({ label, options, area, value, set, ...props }) {
+  const [error, setError] = useState(""),
+    errorId = React.useId();
   let Tag = area ? "textarea" : options ? "select" : "input";
   return (
     <label>
@@ -58,12 +70,27 @@ export function Field({ label, options, area, value, set, ...props }) {
         aria-label={label}
         {...props}
         value={value ?? ""}
-        onChange={(e) => set(e.target.value)}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        onInvalid={(e) => {
+          e.preventDefault();
+          setError(e.target.validationMessage);
+        }}
+        onChange={(e) => {
+          e.target.setCustomValidity("");
+          setError("");
+          set(e.target.value);
+        }}
       >
         {options?.map((o) => (
           <option key={o}>{o}</option>
         ))}
       </Tag>
+      {error && (
+        <span id={errorId} role="alert" style={{ color: "var(--error)" }}>
+          {error}
+        </span>
+      )}
     </label>
   );
 }

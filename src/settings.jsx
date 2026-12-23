@@ -55,7 +55,10 @@ export function Preferences() {
       useApp(),
     [space, S] = useState();
   useEffect(() => {
-    navigator.storage?.estimate?.().then(S);
+    navigator.storage
+      ?.estimate?.()
+      .then(S)
+      .catch(() => {});
   }, []);
   return (
     <Modal title="Settings">
@@ -67,6 +70,15 @@ export function Preferences() {
             " MB used of about " +
             Math.round(space.quota / 1e6) +
             " MB. "}
+        {space?.quota > 0 && (
+          <strong>
+            {Math.max(0, Math.floor((space.quota - space.usage) / 1e6))} MB
+            estimated free for this origin.{" "}
+            {space.usage > space.quota * 0.85
+              ? "Space is low. Export a backup now."
+              : ""}
+          </strong>
+        )}{" "}
         Saving is local to this browser. Clearing site data or running low on
         space can erase events. Other devices don’t sync.
       </p>
@@ -149,7 +161,11 @@ export function Preferences() {
             try {
               await wipe();
               try {
-                localStorage.removeItem(location.hostname.endsWith(".github.io") ? "rolldue.theme" : "theme");
+                localStorage.removeItem(
+                  location.hostname.endsWith(".github.io")
+                    ? "rolldue.theme"
+                    : "theme",
+                );
               } catch {}
               if (typeof BroadcastChannel !== "undefined")
                 new BroadcastChannel("rolldue-reset").postMessage("cleared");

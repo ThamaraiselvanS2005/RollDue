@@ -84,6 +84,18 @@ export async function backup(e, kind) {
     throw Error(
       "This backup exceeds the restore limit. Export originals separately and back up previews.",
     );
+  // Sequential reads bound additional working memory to one entry.
+  const hashes = {};
+  for (const [key, blob] of files) hashes[key] = await digest(blob);
+  const manifest = new Blob([JSON.stringify(hashes)]);
+  if (
+    manifest.size +
+      files.reduce((n, [k, b]) => n + b.size + 256 + 2 * k.length, 512) >
+      768 * 1024 ** 2 ||
+    files.length >= 65534
+  )
+    throw Error("This backup exceeds the restore limit.");
+  files.push(["checksums.json", manifest]);
   await archive(files, "RollDue");
 }
 export async function restore(f) {
@@ -97,6 +109,17 @@ export async function restore(f) {
           x.compression === 0,
       })
     : null;
+  if (files?.["checksums.json"]) {
+    const hashes = JSON.parse(
+      new TextDecoder().decode(files["checksums.json"]),
+    );
+    const entries = Object.keys(files).filter((k) => k !== "checksums.json");
+    if (entries.length !== Object.keys(hashes).length)
+      throw Error("Incomplete backup");
+    for (const key of entries)
+      if ((await digest(new Blob([files[key]]))) !== hashes[key])
+        throw Error("Damaged backup");
+  }
   let {
     format,
     data: e,
@@ -175,6 +198,8 @@ export async function restore(f) {
     if (kind !== "Event" && item.ref) item.requiresReference = true;
     for (let k of ["file", "thumb", "preview", "ref", "portrait", "second"])
       if (item[k]) {
+        if (kind !== "Event" || item[k] !== item.id + "-" + k)
+          throw Error("Invalid media link");
         let bytes = files?.[item.id + "-" + k];
         if (!bytes) throw Error("Incomplete backup");
         item[k] = new Blob([bytes], {

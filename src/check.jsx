@@ -1,6 +1,8 @@
 import { available } from "./timing";
 import { Resolve } from "./resolve";
 import { record, unlink, dropReport, unlinkDecision } from "./evidence";
+import { Inventory } from "./Inventory";
+import { duplicate, receipt } from "./summary";
 import React from "react";
 import { ScanLine, Timer, Lightbulb } from "lucide-react";
 import {
@@ -8,6 +10,7 @@ import {
   useApp,
   useForm,
   Field,
+  invalid,
   Modal,
   Pick,
   Img,
@@ -345,7 +348,7 @@ export function WishRow({ a, index, live, lead }) {
         .map((r) => (
           <small key={r.id}>
             Taken by {owner(e, r)} ·{" "}
-            {r.received ? "Received" : "Awaiting collection"}
+            {r.received ? receipt(e, r) : "Awaiting collection"}
           </small>
         ))}
       {matches.length > 0 && (
@@ -514,9 +517,16 @@ export function Request() {
         look="primary"
         onClick={async () => {
           if (!d.owner && !d.label?.trim())
-            return notify("Choose or enter a friend.");
+            return invalid(
+              "Friend’s name",
+              "Enter a friend’s name or select a person.",
+            );
           if (
             await commit((x) => {
+              if (duplicate(x, d))
+                throw Error(
+                  "Already tracked. Edit the existing request or use a different description for another copy.",
+                );
               if (m.id) Object.assign(find(x.requests, d.id), d);
               else x.requests.push(d);
             })
@@ -537,6 +547,7 @@ export function Collect() {
       {!e.requests.length && (
         <p>Use “Taken on another phone” on a wish to track a friend’s copy.</p>
       )}
+      <Inventory event={e} />{" "}
       {e.requests.map((r) => {
         let w = find(e.wishes, r.wid),
           msg =
@@ -551,12 +562,7 @@ export function Collect() {
         return (
           <article key={r.id}>
             <small className={r.received ? "success" : ""}>
-              {owner(e, r)} ·{" "}
-              {r.received
-                ? "Received"
-                : r.requested
-                  ? "Requested " + new Date(r.requested).toLocaleString()
-                  : "Waiting"}
+              {owner(e, r)} · {receipt(e, r)}
             </small>
             <h3>{w.title}</h3>
             {!r.received && (
@@ -590,7 +596,7 @@ export function Collect() {
                     Mark requested
                   </B>
                   <B onClick={() => change((t) => (t.received = true))}>
-                    Mark received
+                    Mark received outside RollDue
                   </B>
                 </div>
               </>
@@ -634,7 +640,14 @@ export function Collect() {
                 </>
               )}
               {!r.photo && r.received && (
-                <B onClick={() => change((t) => (t.received = false))}>
+                <B
+                  onClick={() =>
+                    change((t) => {
+                      t.received = false;
+                      delete t.removedCopy;
+                    })
+                  }
+                >
                   Reopen request
                 </B>
               )}
