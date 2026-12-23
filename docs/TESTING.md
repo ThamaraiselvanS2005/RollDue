@@ -3,6 +3,7 @@
 Use Node 24. Install with `npm ci --ignore-scripts`, run `npm test` and `npm run build`. Install engines with `npx playwright install --with-deps chromium firefox webkit`. Stop any local server on port 4173. Browser scripts run their own servers. Use a clean worktree because visual tests regenerate evidence.
 
 ~~~sh
+node tests/updates.js
 node tests/demo.js
 node tests/roundtrip.js
 node tests/operations.js

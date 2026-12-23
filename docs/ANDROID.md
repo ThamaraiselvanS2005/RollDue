@@ -7,6 +7,6 @@ Status **partially tested**. The owner reported passing checks 1–8 on a Realme
 3. Deny camera permission, try the picker and cancel. Allow camera and photograph a blank sheet. Switch lenses, retake and save. Verify the preview and original counters.
 4. Record a friend's photo, mark external receipt, attach and verify it, remove the local copy and check its history. Test a cancelled share, file download and ZIP restore to a separate event.
 5. Close the app, enable airplane mode and relaunch. Verify the saved event and gallery. Temporary work should disappear. Check offline manual review and negative face detection with a synthetic image.
-6. Return online. Back up first. After an update close every RollDue tab and relaunch. Confirm favourites, file access and receipts. On a low-space device use small synthetic batches. Stop at warnings and avoid filling the device.
+6. Return online. Back up first. Use [Settings → Check for updates](OFFLINE.md), then close all RollDue windows and relaunch when ready. Confirm favourites, file access and receipts. On a low-space device use small synthetic batches. Stop at warnings and avoid filling the device.
 
 Record pass, fail or skipped for each step. Submit redacted observations through [Issues](https://github.com/ThamaraiselvanS2005/RollDue/issues/new/choose).

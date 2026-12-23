@@ -456,11 +456,12 @@ function Home() {
   let { events, open, quick, go, restoreBackup } = useApp(),
     [q, Q] = useState(""),
     [filter, F] = useState("All events");
+  const searchToggle = useRef();
   let active = events.find((o) => o.status === "Active"),
     list = events.filter(
       (o) =>
         (filter === "All events" || filter === o.status) &&
-        o.title.toLowerCase().includes(q.toLowerCase()),
+        o.title.toLowerCase().includes(q.trim().toLowerCase()),
     );
   const tryDemo = (
     <B
@@ -559,7 +560,7 @@ function Home() {
       {events.length > 0 && tryDemo}{" "}
       {events.length > 0 && (
         <details>
-          <summary>Search and filter</summary>
+          <summary ref={searchToggle}>Search and filter</summary>
           <div className="row">
             <Field label="Search events" value={q} set={Q} />
             <Field
@@ -570,6 +571,23 @@ function Home() {
             />
           </div>
         </details>
+      )}
+      {events.length > 0 && (q || filter !== "All events") && (
+        <div className="row between">
+          <span role="status">
+            {list.length} of {events.length} events shown
+          </span>
+          <B
+            look="plain"
+            onClick={() => {
+              searchToggle.current?.focus();
+              Q("");
+              F("All events");
+            }}
+          >
+            Clear filters
+          </B>
+        </div>
       )}
       {!list.length ? (
         <div className="empty">

@@ -2,7 +2,9 @@
 
 # RollDue
 
-**Know which photos you still need before everyone leaves.** RollDue helps you plan group photos, notice who is leaving soon and remember which friend has each copy.
+**Get the group photo before someone heads home.** RollDue is an offline-first photo checklist for weddings, college farewells and reunions. Plan the shots, see who leaves next and follow up with the friend who has the only copy.
+
+**No account required** · **Installable on Android** · **Works offline after setup**
 
 [**Open RollDue**](https://thamaraiselvans2005.github.io/RollDue/) · [**Try a demo event**](https://thamaraiselvans2005.github.io/RollDue/?demo=1) · [Give feedback](https://github.com/ThamaraiselvanS2005/RollDue/issues/new/choose)
 
@@ -14,6 +16,8 @@
 ![RollDue home with event planning and photo review actions](docs/screens/desktop.jpg)
 
 ## Try a farewell in a minute
+
+[Open the fictional event](https://thamaraiselvans2005.github.io/RollDue/?demo=1) and choose **Check Before Leaving**. No camera or upload needed.
 
 Ravi leaves in a few minutes. Jo has the class photo. The photo at the gate arrived in a message. Which shot should you take next?
 
@@ -29,7 +33,7 @@ The demo uses fictional names and a generated postcard. Reset or exit any time. 
 
 ## Web, Android and offline use
 
-Open the app online. In Android Chrome choose **Install app** or **Add to Home screen**. Wait for the initial download, then reopen in airplane mode before travelling. Close all RollDue tabs to activate an update after saving temporary work. No separate APK or server account is needed. [Realme test checklist](docs/ANDROID.md)
+Open the app online. In Android Chrome choose **Install app** or **Add to Home screen**. Wait for the initial download, then reopen in airplane mode before travelling. In the current web build, open **Settings → Check for updates**. [Update safely or recover an older installation](docs/OFFLINE.md). No separate APK or server account is needed. [Realme test checklist](docs/ANDROID.md)
 
 | Storage | What happens |
 |---|---|
@@ -47,16 +51,20 @@ Use **Import plan or backup** on Home to restore a separate event. Verify photos
 
 ## Run locally
 
-Use Node.js 24 from a clean checkout.
+For a ready-to-run copy, download **RollDue-web.zip** from the [latest stable release](https://github.com/ThamaraiselvanS2005/RollDue/releases/latest), extract it and run `node serve.js` with Node.js 24. On Windows you can also use `Start-RollDue.cmd`. The portable **RollDue.html** is a separate download.
+
+To work from source, use Node.js 24 and Git. The main branch may be ahead of the release.
 
 ~~~sh
+git clone https://github.com/ThamaraiselvanS2005/RollDue.git
+cd RollDue
 npm ci --ignore-scripts
 npm test
 npm run build
 node serve.js
 ~~~
 
-Open [127.0.0.1:4173](http://127.0.0.1:4173/). Stop with Ctrl+C. The packaged web build already contains dist and runs with Node 24 or Start-RollDue.cmd on Windows. Generate the self-contained desktop preview with `node preview.js`. Use the hosted or loopback app for installation and durable work. File URL storage varies by browser.
+Open [127.0.0.1:4173](http://127.0.0.1:4173/). Stop with Ctrl+C. Generate the self-contained desktop preview with `node preview.js`. Use the hosted or loopback app for installation and durable work. File URL storage varies by browser.
 
 ## For contributors
 

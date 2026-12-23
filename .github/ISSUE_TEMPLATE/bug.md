@@ -11,6 +11,8 @@ This is public. Use fictional examples only. Never include personal photos, face
 
 ### Observed outcome
 
+### RollDue version shown in Settings, if available
+
 ### Browser, version and storage mode
 
 ### Does this involve potential data loss?

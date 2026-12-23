@@ -71,4 +71,12 @@ Face review is a foreground operation. It yields between photos. Closing the pan
 
 ## Current changes
 
-The [summary module](API.md) separates reported captures from physical files. Demo navigation uses the same views and in-memory drafts. Demo startup skips saved event reads, its commits bypass the database, and personal settings and imports are unavailable. The service worker maps the exact demo navigation to its cached shell. Messages in src/messages.js support English fallback while the interface is being extracted. Historical QA and branding reports predate these changes.
+The [summary module](API.md) separates reported captures from physical files. Demo navigation uses the same views and in-memory drafts. Demo startup skips saved event reads, its commits bypass the database, and personal settings and imports are unavailable. Navigation requests use the cached page for allowlisted paths regardless of query order. The page reads demo mode from the original URL. API requests and file requests retain their exact URLs.
+
+## Update lifecycle
+
+The build hashes the worker template, sorted file list and file digests. Identical output produces an identical worker. When a file changes the browser stages a separate cache and waits for existing clients to close. This preserves temporary sessions until the user exits. A failed installation removes its candidate cache. Activation prunes older caches within the same registration scope. Settings listens for installation and activation, including a worker already waiting when the dialog opens.
+
+The official build embeds static link metadata. Its preview uses a synthetic screenshot excluded from offline caching. Other builds retain the search exclusion. A changed build still downloads the full offline set, including WASM. See [recovery instructions](OFFLINE.md).
+
+Messages in src/messages.js support English fallback while the interface is being extracted. Historical QA and branding reports predate these changes.

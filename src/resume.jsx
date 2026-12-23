@@ -6,6 +6,7 @@ export function Resume({ event }) {
     active = event.status === "Active";
   let pending = queue(event, now),
     first = pending.find((a) => a.ready);
+  const empty = active && !event.wishes.length && !event.photos.length;
   let waiting = event.requests.filter((r) => !r.received).length;
   let cover =
     find(event.photos, event.cover) ||
@@ -29,20 +30,34 @@ export function Resume({ event }) {
               </span>
             </p>
           )}
-          <p>
-            {pending.length} {pending.length === 1 ? "wish" : "wishes"} open ·{" "}
-            {event.photos.filter((p) => !p.review).length} unchecked · {waiting}{" "}
-            to collect
-          </p>
+          {event.mode === "Temporary" && (
+            <p>
+              <strong>Temporary · lost on reload.</strong> Export before
+              closing.
+            </p>
+          )}
+          {empty ? (
+            <p>
+              Choose Edit plan to add your first photo wish, or add photos you
+              already took.
+            </p>
+          ) : (
+            <p>
+              {pending.length} {pending.length === 1 ? "wish" : "wishes"} open ·{" "}
+              {event.photos.filter((p) => !p.review).length} unchecked ·{" "}
+              {waiting} to collect
+            </p>
+          )}
           <div className="row">
             <B
-              look="primary"
+              look={empty ? "" : "primary"}
               onClick={() => go(active ? "Check" : "Memories", event.id)}
             >
               {active ? "Check Before Leaving" : "Continue organising"}
               <ArrowRight size={17} />
             </B>
             <B
+              look={empty ? "primary" : ""}
               onClick={() =>
                 go(
                   active ? "Plan" : "Memories",
@@ -64,7 +79,7 @@ export function Resume({ event }) {
         <B onClick={() => go("Memories", event.id, "add")}>Add photos</B>
         {!!waiting && (
           <B onClick={() => go("Memories", event.id, "collect")}>
-            Collect {waiting} photos
+            Collect {waiting} {waiting === 1 ? "photo" : "photos"}
           </B>
         )}
         {active && (

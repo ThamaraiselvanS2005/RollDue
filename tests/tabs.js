@@ -14,6 +14,20 @@ await one.getByLabel("Event name").fill("Concurrent");
 await click(one, "Create event");
 await one.getByText("Photo wishlist").waitFor();
 await two.goto(url);
+await two.getByText(/add your first photo wish/).waitFor();
+const search = two.getByText("Search and filter", { exact: true });
+await search.click();
+await two.getByLabel("Search events").fill(" concurrent ");
+await two.getByText("1 of 1 events shown").waitFor();
+await two.getByLabel("Show", { exact: true }).selectOption("Archived");
+await search.click();
+await two.getByText("No matching events").waitFor();
+await click(two, "Clear filters");
+assert.equal(
+  await search.evaluate((el) => document.activeElement === el),
+  true,
+);
+assert.equal(await two.getByText("No matching events").count(), 0);
 await click(two, "Edit plan");
 for (let [p, name] of [
   [one, "First"],

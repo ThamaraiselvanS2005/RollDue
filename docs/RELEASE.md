@@ -27,4 +27,4 @@ Settings → Pages uses GitHub Actions. Only main in the upstream repository can
 - [ ] Confirm distribution rights for supplied artwork and preserve notices. Keep optional weights separate.
 - [ ] Obtain maintainer approval before publishing a release or tag.
 
-For a regression, preserve backups and stop editing affected events. Revert the offending changes with a new commit on a branch, run the full checks and merge the tested fix to main. Use d9aac78 as a reference for the previous Pages build. Do not reset history or clear site data. Retest archive restore in a separate profile before relying on an older client, which may not display new receipt history.
+For a regression, preserve backups and stop editing affected events. Revert the offending changes with a new commit on a branch, run the full checks and merge the tested fix to main. Use the [v1.1.0 tag](https://github.com/ThamaraiselvanS2005/RollDue/releases/tag/v1.1.0) as a stable reference. Do not reset history or clear site data. Retest archive restore in a separate profile before relying on an older client, which may not display new receipt history.
