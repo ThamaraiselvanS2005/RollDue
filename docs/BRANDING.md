@@ -1,3 +1,5 @@
+> Historical brand review. Current evidence is in [Testing](TESTING.md).
+
 # RollDue · Marigold verification
 
 22 December 2026 · Private version 4 · Chromium 158.0.8127.0

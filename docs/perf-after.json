@@ -1,0 +1,72 @@
+[
+  {
+    "n": 10,
+    "load": 79,
+    "first": 83,
+    "elapsed": 114,
+    "peaks": [
+      5332288,
+      53
+    ],
+    "usage": 17240210,
+    "message": "10/10 processed · 0 duplicates · 0 failed\nDismiss",
+    "count": "Gallery · 10",
+    "external": []
+  },
+  {
+    "n": 50,
+    "load": 87,
+    "first": 86,
+    "elapsed": 890,
+    "peaks": [
+      6710705,
+      50.1999999997206
+    ],
+    "usage": 18419858,
+    "message": "50/50 processed · 0 duplicates · 0 failed\nDismiss",
+    "count": "Gallery · 50",
+    "external": []
+  },
+  {
+    "n": 100,
+    "load": 118,
+    "first": 80,
+    "elapsed": 865,
+    "peaks": [
+      7511920,
+      54.60000000009313
+    ],
+    "usage": 19894418,
+    "message": "100/100 processed · 0 duplicates · 0 failed\nDismiss",
+    "count": "Gallery · 100",
+    "external": []
+  },
+  {
+    "n": 350,
+    "load": 71,
+    "first": 79,
+    "elapsed": 2882,
+    "peaks": [
+      14827219,
+      82.70000000018626
+    ],
+    "usage": 27291794,
+    "message": "350/350 processed · 0 duplicates · 0 failed\nDismiss",
+    "count": "Gallery · 350",
+    "external": []
+  },
+  {
+    "n": 500,
+    "load": 75,
+    "first": 81,
+    "elapsed": 4908,
+    "peaks": [
+      18002029,
+      80.79999999981374
+    ],
+    "usage": 31727762,
+    "message": "500/500 processed · 0 duplicates · 0 failed\nDismiss",
+    "count": "Gallery · 500",
+    "external": []
+  }
+]

@@ -1,4 +1,4 @@
-> Earlier functional review. See [Marigold verification](BRANDING.md) for the current build.
+> Historical review only. For current checks see [Testing](TESTING.md) and [Release](RELEASE.md).
 
 # RollDue field trial report
 

@@ -11,7 +11,7 @@ The Vite entry is index.html. React views use the shared event context and brows
 | src/plan.jsx, ideas.js | Event, participant and wish editing. Local curated suggestions and group shortcuts |
 | src/check.jsx, engine.js, captures.js, evidence.js, timing.js | Coverage, time priorities, departure queue, collection and matching |
 | src/photos.jsx | Gallery, viewer, alignment overlay, camera, exports |
-| src/import.jsx, worker.js, process.js | Sequential image processing, staging, SHA-256, preview generation, EXIF date, perceptual descriptors |
+| src/import.jsx, worker.js, process.js | Bounded worker processing, staging, SHA-256, preview generation, EXIF date, perceptual descriptors |
 | src/vision.js, settings.jsx | On-demand inference, consent controls, local model selection, install and update state |
 | src/database.js, storage.js, largeZip.js | IndexedDB, optimistic revision check, restore validation and ZIP streaming |
 | public, shell.js, serve.js | Static assets, generated allowlisted offline worker, local production server |
@@ -68,3 +68,7 @@ The update is additive within event format 2. Old reports retain UUIDs and exist
 A bounded queue uses up to two workers for small files in batches of eight or more when hardware hints permit. Large files or modest device hints use one. The first file stays first. The Check page processes later files in descending file-modified order. Modification time is only a proxy for recency. A digest index shortens lookups and catches repeated files across lanes. Gallery tiles use lazy loading, content visibility and pages of 48. Similarity is evaluated on demand, with worst-case pairwise work. The gallery remains useful as checkpoints finish.
 
 Face review is a foreground operation. It yields between photos. Closing the panel stops remaining work. One inference can still occupy the UI thread. Permission is reset on each attempt. Bulk confirmation is restricted to suggestions from the current run. Separate withdrawal and model removal controls serve different purposes.
+
+## Current changes
+
+The [summary module](API.md) separates reported captures from physical files. Demo navigation uses the same views and in-memory drafts. Demo startup skips saved event reads, its commits bypass the database, and personal settings and imports are unavailable. The service worker maps the exact demo navigation to its cached shell. Messages in src/messages.js support English fallback while the interface is being extracted. Historical QA and branding reports predate these changes.

@@ -1,4 +1,5 @@
 {
+  "scope": "Historical private trial from 22 December. See docs/TESTING.md for current verification.",
   "date": "2026-12-22",
   "environment": "Linux x64 Node 24.24.0 Playwright Chromium 158.0.8127.0 headless GPU disabled",
   "deployment": {
