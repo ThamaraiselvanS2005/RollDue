@@ -33,6 +33,16 @@ Open [the local app](http://127.0.0.1:4173/). Keep the terminal open while using
 5. If a friend took it, choose **Taken on another phone** and record the owner. Review or edit the request before sharing. When it arrives choose **Attach received photo**, confirm tags and any moment, then **Confirm received copy**. A wrong attachment can be unlinked. The recorded historical shot remains separate.
 6. In **Memories**, find groups of similar pictures, favourite a shot, choose a cover or set a manual album on a selection. Export selected files, favourites or matches by wish. Use **Print or save PDF** for the checklist where your browser supports it.
 
+## Firebase Hosting
+
+Use a separate RollDue Spark project for static Hosting. The GitHub workflow builds and tests the app before publishing the tested dist directory. Deployment stays disabled until these repository variables are configured.
+
+- `ROLLDUE_FIREBASE_PROJECT` — new project's ID, either rolldue or rolldue followed by a hyphen and a unique suffix
+- `ROLLDUE_WIF_PROVIDER` — Google Workload Identity Federation provider resource name
+- `ROLLDUE_DEPLOYER` — dedicated Hosting deployment service account email
+
+Restrict the provider to this repository, its owner and the main branch. Grant the deployment account Hosting permissions only on the RollDue project. No long-lived service account key is stored in the repository. Push to main or manually run Check RollDue on main after setup. Pull requests only run verification.
+
 ## Cloudflare Pages deployment
 
 Import this repository in Cloudflare Pages using the GitHub integration. Select only RollDue when granting repository access. Use the following settings.

@@ -1,5 +1,5 @@
 name: Check RollDue
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -24,6 +24,14 @@ jobs:
       - run: node tests/illustrations.js
       - run: node tests/brand.js
       - run: node tests/install.js
+      - name: Save tested Hosting build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ROLLDUE_FIREBASE_PROJECT != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosting
+          path: dist/
+          retention-days: 1
+          if-no-files-found: error
       - run: node tests/recovery.js
       - run: node tests/migration.js
       - run: node tests/changes.js
@@ -32,3 +40,38 @@ jobs:
       - run: node tests/tabs.js
       - run: node tests/device.js
       - run: node tests/roundtrip.js
+
+  deploy:
+    needs: verify
+    if: github.repository == 'ThamaraiselvanS2005/RollDue' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ROLLDUE_FIREBASE_PROJECT != '' && vars.ROLLDUE_WIF_PROVIDER != '' && vars.ROLLDUE_DEPLOYER != ''
+    runs-on: ubuntu-latest
+    concurrency:
+      group: rolldue-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT_ID: ${{ vars.ROLLDUE_FIREBASE_PROJECT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: hosting
+          path: dist
+      - run: npm install -g firebase-tools@15
+      - name: Check deployment target
+        run: |
+          [[ "$PROJECT_ID" =~ ^rolldue(-[a-z0-9-]+)?$ ]]
+          test -s dist/index.html && test -s dist/sw.js
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.ROLLDUE_WIF_PROVIDER }}
+          service_account: ${{ vars.ROLLDUE_DEPLOYER }}
+          project_id: ${{ vars.ROLLDUE_FIREBASE_PROJECT }}
+      - run: firebase deploy --only hosting --project "$PROJECT_ID" --non-interactive
