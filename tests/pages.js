@@ -111,6 +111,20 @@ try {
           .first()
           .waitFor();
       }
+      await p.goto(url + "?demo=1");
+      await p.getByText("Photo wishlist").waitFor();
+      await click("Check Before Leaving");
+      await p
+        .getByText(/One last photo with Ravi/)
+        .first()
+        .waitFor();
+      await click("Memories");
+      await p
+        .locator(".tile img")
+        .first()
+        .evaluate((img) => img.decode());
+      await click("Exit demo");
+      await p.getByText("Pages trial").first().waitFor();
       assert.deepEqual(errors, []);
       console.log(
         "PASS",

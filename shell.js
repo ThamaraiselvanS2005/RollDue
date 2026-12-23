@@ -27,6 +27,6 @@ fs.writeFileSync(
 const prefix='rd-marigold-'+self.registration.scope+'|', key=prefix+ '${randomUUID()}', assets=${JSON.stringify(urls)}.map(s=>new URL(s,self.registration.scope).href)
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(assets.map(url=>new Request(url,{cache:"reload",credentials:"same-origin"})))))
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==key).map(k=>caches.delete(k)))).then(()=>clients.claim()))
-self.onfetch=e=>{if(e.request.method==='GET'&&assets.includes(e.request.url))e.respondWith(caches.open(key).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)))}
+self.onfetch=e=>{const url=e.request.mode==="navigate"&&e.request.url===self.registration.scope+"?demo=1"?self.registration.scope:e.request.url;if(e.request.method==="GET"&&assets.includes(url))e.respondWith(caches.open(key).then(c=>c.match(url)).then(r=>r||fetch(e.request)))}
 `,
 );

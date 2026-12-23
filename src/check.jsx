@@ -1,3 +1,4 @@
+import { demo } from "./demo";
 import { available } from "./timing";
 import { Resolve } from "./resolve";
 import { record, unlink, dropReport, unlinkDecision } from "./evidence";
@@ -25,6 +26,7 @@ import { at, uid, queue, coverage, priorities, states } from "./engine";
 import { People } from "./plan";
 export function ImportBar() {
   let { imports, open } = useApp();
+  if (demo) return null;
   return (
     <div className="row">
       <Pick multiple look="primary" action={(files) => imports.run(files)}>

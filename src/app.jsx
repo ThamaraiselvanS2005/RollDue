@@ -1,3 +1,5 @@
+import { demo, example } from "./demo";
+import { translate as t } from "./messages";
 import groupPortrait from "./illustrations/RollDue-03-Group-Portrait.webp";
 import { draft } from "./database";
 import { migrate } from "./evidence";
@@ -86,13 +88,18 @@ function App() {
     setEvents(a);
   }
   useEffect(() => {
-    read()
+    (demo ? example() : read())
       .then((a) => {
+        if (demo) move({ id: a[0].id, page: "Plan" }, true);
         update(a.sort((a, b) => b.updated - a.updated));
         loaded(true);
       })
       .catch(() => {
         loaded(true);
+        if (demo)
+          return notify(
+            "Demo could not load. Try resetting in a current browser.",
+          );
         notify("Storage unavailable. Choose Temporary.");
       });
     window.onpopstate = (ev) => setRoute(ev.state || { page: "Home" });
@@ -102,7 +109,7 @@ function App() {
     };
     document.onvisibilitychange = window.onoffline = window.ononline = tick;
     let iv = setInterval(tick, 5000);
-    if (typeof BroadcastChannel !== "undefined") {
+    if (!demo && typeof BroadcastChannel !== "undefined") {
       let ch = new BroadcastChannel("rolldue-reset");
       ch.onmessage = () => {
         update(eventsRef.current.filter((x) => x.mode === "Temporary"));
@@ -128,15 +135,25 @@ function App() {
     e = find(events, id),
     Dialog = dialogs[m?.type];
   function move(r, replace = false) {
-    history[replace ? "replaceState" : "pushState"](r, "", location.pathname);
+    history[replace ? "replaceState" : "pushState"](
+      r,
+      "",
+      location.pathname + (demo ? "?demo=1" : ""),
+    );
     setRoute(r);
     if (!r.modal) scrollTo(0, 0);
   }
   function go(page, id = e?.id, section) {
+    if (demo && page === "Home") {
+      location.assign(location.pathname);
+      return;
+    }
     if (page !== "Home" && !id) return open("choose", { page });
     move({ page, id, section }, !!m);
   }
   function open(type, props = {}) {
+    if (demo && ["settings", "event", "recognition", "camera"].includes(type))
+      return notify("Exit demo to use this feature.");
     msg("");
     move({ ...route, modal: { type, ...props } }, !!m);
   }
@@ -160,7 +177,10 @@ function App() {
       fn?.(next);
       migrate(next);
       next.updated = Date.now();
-      await save(next, remove);
+      if (demo) {
+        if (newEvent || remove || next.mode !== "Temporary")
+          throw Error("Exit demo to save events.");
+      } else await save(next, remove);
       update([
         ...(remove ? [] : [next]),
         ...eventsRef.current.filter((o) => o.id !== next.id),
@@ -311,15 +331,31 @@ function App() {
                 onClick={ctx.performUndo}
               />
             )}
-            <B
-              title="Settings"
-              icon={Settings}
-              onClick={() => open("settings")}
-            />
+            {!demo && (
+              <B
+                title="Settings"
+                icon={Settings}
+                onClick={() => open("settings")}
+              />
+            )}
           </div>
         </div>
       </header>
       <main className="wrap">
+        {demo && (
+          <section className="demoGuide">
+            <div>
+              <strong>Demo · Fictional event</strong>
+              {page === "Plan" && <small>{t("guide")}</small>}
+            </div>
+            <div className="row">
+              <B onClick={() => location.reload()}>{t("reset")}</B>
+              <B onClick={() => location.assign(location.pathname)}>
+                {t("exit")}
+              </B>
+            </div>
+          </section>
+        )}
         {!online && <p>Offline · Your local tools are available.</p>}
         {imports.progress}
         {!ready ? (
@@ -340,16 +376,20 @@ function App() {
               <div>
                 <small>
                   {e.date} · {e.status} ·{" "}
-                  {e.mode === "Temporary"
-                    ? "Temporary · lost on reload"
-                    : e.mode}
+                  {demo
+                    ? "Demo"
+                    : e.mode === "Temporary"
+                      ? "Temporary · lost on reload"
+                      : e.mode}
                 </small>
                 <h1>{e.title}</h1>
               </div>
               <div className="row">
-                <B onClick={() => open("event", { edit: true })}>
-                  Event details
-                </B>
+                {!demo && (
+                  <B onClick={() => open("event", { edit: true })}>
+                    Event details
+                  </B>
+                )}
                 {page === "Plan" && e.status === "Active" && (
                   <B look="primary" icon={ScanLine} onClick={() => go("Check")}>
                     Check Before Leaving
@@ -423,6 +463,19 @@ function Home() {
         (filter === "All events" || filter === o.status) &&
         o.title.toLowerCase().includes(q.toLowerCase()),
     );
+  const tryDemo = (
+    <B
+      look="demoLink"
+      onClick={() => {
+        const url = location.pathname + "?demo=1";
+        if (events.some((x) => x.mode === "Temporary"))
+          window.open(url, "_blank", "noopener");
+        else location.assign(url);
+      }}
+    >
+      {t("demo")}
+    </B>
+  );
   let actions = [
     [
       CalendarDays,
@@ -466,6 +519,7 @@ function Home() {
                 Plan an Event
                 <ArrowRight size={18} />
               </B>
+              {tryDemo}
             </div>
             <img
               className="groupPortrait"
@@ -503,6 +557,7 @@ function Home() {
           Import plan or backup
         </Pick>
       </div>
+      {events.length > 0 && tryDemo}{" "}
       {events.length > 0 && (
         <details>
           <summary>Search and filter</summary>

@@ -34,7 +34,8 @@ export function duplicate(e, d) {
   );
 }
 export function inventory(e) {
-  const stored = e.photos.filter(available);
+  const stored = e.photos.filter(available),
+    ids = new Set(stored.map((p) => p.id));
   return {
     waiting: e.requests.filter((r) => !r.received).length,
     outside: e.requests.filter((r) => r.received && !r.photo && !r.removedCopy)
@@ -42,9 +43,7 @@ export function inventory(e) {
     removed: e.requests.filter((r) => r.received && r.removedCopy && !r.photo)
       .length,
     attached: new Set(
-      e.requests
-        .filter((r) => stored.some((p) => p.id === r.photo))
-        .map((r) => r.photo),
+      e.requests.filter((r) => ids.has(r.photo)).map((r) => r.photo),
     ).size,
     stored: stored.length,
     originals: stored.filter((p) => p.file).length,

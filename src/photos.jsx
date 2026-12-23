@@ -29,7 +29,7 @@ import {
   Camera,
 } from "./ui";
 import { summary } from "./summary";
-import { similar, reason, protect, coverage, queue } from "./engine";
+import { similar, reason, protect, coverage } from "./engine";
 import { Collect, ImportBar } from "./check";
 import { archive, backup, download } from "./storage";
 export function Gallery() {
@@ -506,15 +506,12 @@ export function Gallery() {
         </p>
         <p>{backupNote}</p>
         <p>
-          {done.filter((v) => v.matches.some((p) => p.preview)).length} with a
-          local image · {a.filter((v) => v.status === "Skipped").length} skipped
-          · {queue(e).length} open
-        </p>
-        <p>
-          {e.photos.length} {e.photos.length === 1 ? "photo" : "photos"} ·{" "}
-          {e.photos.filter((p) => p.review).length} reviewed ·{" "}
-          {e.photos.filter((p) => p.file).length} full size ·{" "}
-          {e.photos.filter((p) => !p.file && !p.preview).length} unavailable
+          {
+            done.filter((v) => v.matches.some((p) => p.preview || p.file))
+              .length
+          }{" "}
+          wishes verified with local photos · {e.photos.length - stats.stored}{" "}
+          unavailable files
         </p>
         {e.people
           .filter((p) => p.state !== "Not participating")

@@ -1,3 +1,4 @@
+import { demo } from "./demo";
 import React from "react";
 import { B, useState, useRef, find } from "./ui";
 import { processImage } from "./process";
@@ -6,6 +7,10 @@ export function useImport({ e, commit, notify, eventsRef, open, close }) {
     active = useRef(false),
     stop = useRef(false);
   async function run(files, opts = {}) {
+    if (demo)
+      return notify(
+        "This sample uses a fictional photo. Exit demo to import your own.",
+      );
     if (active.current) return notify("Another batch is running.");
     let target = e.id,
       size = files.reduce((s, f) => s + f.size, 0),
@@ -135,7 +140,12 @@ export function useImport({ e, commit, notify, eventsRef, open, close }) {
         done++;
         if (
           i === 0 ||
-          batch.length >= (files.length > 80 ? 24 : 12) ||
+          batch.length >=
+            (files.length > 300 && lanes === 2
+              ? 36
+              : files.length > 80
+                ? 24
+                : 12) ||
           i === files.length - 1 ||
           stop.current
         ) {

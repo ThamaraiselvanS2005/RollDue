@@ -1477,3 +1477,35 @@ progress::-moz-progress-bar {
 [aria-invalid="true"] {
   border-color: var(--error);
 }
+.demoGuide {
+  background: var(--soft);
+  padding: 16px 20px;
+  border-radius: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.demoGuide > div:first-child {
+  flex: 1 1 280px;
+}
+.demoGuide small {
+  display: block;
+  color: var(--ink);
+}
+.demoLink {
+  color: var(--brand);
+  background: transparent;
+  border: 1px solid currentColor;
+  margin: 6px 0;
+}
+.hero .demoLink {
+  margin-inline-start: 8px;
+}
+@media (max-width: 600px) {
+  .hero .demoLink {
+    margin-inline-start: 0;
+    display: flex;
+  }
+}

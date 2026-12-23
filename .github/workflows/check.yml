@@ -15,6 +15,8 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      - run: npx prettier --check src tests/demo.js tests/pages.js tests/summary.test.js shell.js
+      - run: node tests/demo.js
       - run: node tests/contrast.js
       - run: node tests/icons.js
       - run: node tests/journey.js
@@ -36,6 +38,21 @@ jobs:
       - run: node tests/device.js
       - run: node tests/roundtrip.js
       - run: node tests/pages.js
+      - name: Package tested candidate without publishing a release
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir candidate
+          zip -qr candidate/RollDue-web.zip dist serve.js package.json Start-RollDue.cmd README.md LICENSE docs/licenses docs/MODELS.md
+          cp RollDue.html candidate/
+          cd candidate
+          sha256sum RollDue.html RollDue-web.zip > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'pull_request'
+        with:
+          name: RollDue-candidate
+          path: candidate
+          retention-days: 14
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
