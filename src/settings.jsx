@@ -19,31 +19,12 @@ import { withdraw } from "./evidence";
 
 import { model, wipe } from "./storage";
 import { states } from "./engine";
-let promptInstall,
-  update = false;
+import { Updates } from "./updates";
+let promptInstall;
 window.addEventListener("beforeinstallprompt", (ev) => {
   ev.preventDefault();
   promptInstall = ev;
 });
-if (
-  location.protocol !== "file:" &&
-  import.meta.env.PROD &&
-  "serviceWorker" in navigator
-)
-  navigator.serviceWorker
-    .register("./sw.js")
-    .then((r) => {
-      update = !!r.waiting;
-      r.onupdatefound = () => {
-        let w = r.installing;
-        if (w)
-          w.onstatechange = () => {
-            if (w.state === "installed" && navigator.serviceWorker.controller)
-              update = true;
-          };
-      };
-    })
-    .catch(() => {});
 export function Preferences() {
   let [bytes, Bytes] = useState(0);
   useEffect(() => {
@@ -129,13 +110,17 @@ export function Preferences() {
       </details>
       <div className="row">
         <B
-          onClick={async () =>
-            notify(
-              (await navigator.storage?.persist?.())
-                ? "Persistent storage granted"
-                : "Storage protection unavailable",
-            )
-          }
+          onClick={async () => {
+            try {
+              notify(
+                (await navigator.storage?.persist?.())
+                  ? "Persistent storage granted"
+                  : "Storage protection unavailable",
+              );
+            } catch {
+              notify("Storage protection unavailable. Export a backup.");
+            }
+          }}
         >
           Request persistent storage
         </B>
@@ -178,6 +163,7 @@ export function Preferences() {
       >
         Clear all personal data
       </B>
+      <Updates />
       <h3>Install RollDue</h3>
       {promptInstall ? (
         <B
@@ -193,12 +179,6 @@ export function Preferences() {
           On Android, open the secure site in Chrome and choose Install app or
           Add to Home screen from the menu. On desktop, use the browser install
           icon if available.
-        </p>
-      )}
-      {update && (
-        <p>
-          Update ready. Save temporary work, then close all RollDue tabs and
-          reopen.
         </p>
       )}
       <h3>Help & about</h3>

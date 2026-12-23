@@ -1,3 +1,4 @@
+import { restoreMessage } from "./restoreErrors";
 import { demo, example } from "./demo";
 import { translate as t } from "./messages";
 import groupPortrait from "./illustrations/RollDue-03-Group-Portrait.webp";
@@ -236,10 +237,8 @@ function App() {
         )
       )
         await create(data, "Plan");
-    } catch {
-      notify(
-        "Cannot restore this file. Use a valid RollDue backup up to 768 MiB.",
-      );
+    } catch (error) {
+      notify(restoreMessage(error));
     }
   }
   let ctx = {

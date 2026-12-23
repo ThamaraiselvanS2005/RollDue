@@ -114,11 +114,11 @@ await p.getByText("All relationships", { exact: true }).first().waitFor();
 const missing = unzipSync(new Uint8Array(copy));
 delete missing["checksums.json"];
 await submit(missing);
-await p.getByText(/Cannot restore/).waitFor();
+await p.getByText(/Part of the backup is missing/).waitFor();
 await p.reload();
 await p.getByText("All relationships", { exact: true }).first().waitFor();
 await submit(altered);
-await p.getByText(/Cannot restore/).waitFor();
+await p.getByText(/checksum changed/).waitFor();
 await p.locator("input[type=file]").first().setInputFiles({
   name: "again.zip",
   mimeType: "application/zip",

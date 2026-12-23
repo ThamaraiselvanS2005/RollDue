@@ -111,7 +111,7 @@ try {
           .first()
           .waitFor();
       }
-      await p.goto(url + "?demo=1");
+      await p.goto(url + "?source=share&demo=1");
       await p.getByText("Photo wishlist").waitFor();
       await click("Check Before Leaving");
       await p

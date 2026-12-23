@@ -1,3 +1,4 @@
+import { archiveFilter } from "./restoreErrors";
 import { validate } from "./validate";
 import { migrate } from "./evidence";
 export { read, wipe, model, save } from "./database";
@@ -112,13 +113,10 @@ export async function backup(e, kind, progress = () => {}, signal) {
 }
 export async function restore(f) {
   if (f.size > 768 * 1024 ** 2)
-    throw Error("Restore is limited to 768 MiB. Use smaller events.");
+    throw Error("Too large");
   let files = f.name.toLowerCase().endsWith(".zip")
     ? unzipSync(new Uint8Array(await f.arrayBuffer()), {
-        filter: (x) =>
-          x.originalSize <= 100 * 1024 ** 2 &&
-          x.originalSize === x.size &&
-          x.compression === 0,
+        filter: archiveFilter(),
       })
     : null;
   if (files?.["checksums.json"]) {
