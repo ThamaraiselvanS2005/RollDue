@@ -8,9 +8,9 @@ const b = await launch(),
     viewport: { width: 1280, height: 850 },
   }),
   p = await ctx.newPage(),
-  root = "http://127.0.0.1:4173/",
+  root = process.env.PUBLIC_URL || "http://127.0.0.1:4173/",
   issues = [];
-p.setDefaultTimeout(9000);
+p.setDefaultTimeout(30000);
 p.on("pageerror", (e) => issues.push(e.message));
 ctx.on("request", (r) => {
   if (
@@ -60,6 +60,9 @@ try {
   await click("Plan an Event");
   await p.getByLabel("Event name").fill("Private fixture");
   await click("Create event");
+  await click("Add person");
+  await p.getByLabel("Name or unique nickname").fill("Alex");
+  await click("Save person");
   await click("Add wish");
   await p.getByLabel("Wish title").fill("Group");
   await click("Save wish");
@@ -77,6 +80,16 @@ try {
     .getByText(/0 photos here/)
     .first()
     .waitFor();
+  await click("Export");
+  const download = p.waitForEvent("download");
+  await click("Event ZIP");
+  const path = await (await download).path();
+  await p
+    .getByText(/ZIP prepared/)
+    .filter({ visible: true })
+    .first()
+    .waitFor();
+  await click("Close");
   await click("Reopen request");
   await p.locator(".inventory").filter({ hasText: "1 to collect" }).waitFor();
   await click("Home");
@@ -106,6 +119,26 @@ try {
     await p.getByText("College Farewell", { exact: true }).count(),
     0,
   );
+  let duplicate = false;
+  p.once("dialog", async (dialog) => {
+    duplicate = dialog.message().includes("Same name and date");
+    await dialog.accept();
+  });
+  await p
+    .locator("input[type=file]")
+    .first()
+    .setInputFiles({
+      name: "test.zip",
+      mimeType: "application/zip",
+      buffer: (await import("node:fs")).readFileSync(path),
+    });
+  await p.getByText("Photo wishlist").waitFor();
+  assert.ok(duplicate);
+  await p
+    .getByText(/1 received outside/)
+    .first()
+    .waitFor();
+  await p.getByText("Alex", { exact: false }).first().waitFor();
   assert.deepEqual(issues, []);
   console.log(
     "PASS keyboard validation, external receipt, offline demo isolation and accessibility",

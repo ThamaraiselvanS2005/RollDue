@@ -1,0 +1,33 @@
+name: Check published source archive
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/archive.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    if: github.repository == 'ThamaraiselvanS2005/RollDue'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify v1.0.0 and compare source without executing archive contents
+        run: |
+          curl --fail --location --retry 3 https://github.com/ThamaraiselvanS2005/RollDue/releases/download/v1.0.0/RollDue-v1.0.0.zip -o prior.zip
+          echo "100f5381c91712dc5caceea20eabd8f0015ea88acfaf94baf614dc71c4e5c440  prior.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile, pathlib
+          z = zipfile.ZipFile("prior.zip")
+          assert z.testzip() is None
+          prefix = next(p[:-len("src/app.jsx")] for p in z.namelist() if p.endswith("src/app.jsx"))
+          files = {p[len(prefix):] for p in z.namelist() if p.startswith(prefix)}
+          print("Archive entries", len(files), "portable preview", "RollDue.html" in files)
+          for p in sorted([*pathlib.Path("src").glob("*.*"), pathlib.Path("shell.js"), pathlib.Path("package.json"),pathlib.Path("index.html")]):
+              if str(p) not in files:
+                  print("New",p)
+              elif z.read(prefix+str(p)) != p.read_bytes():
+                  print("Changed",p)
+          PY

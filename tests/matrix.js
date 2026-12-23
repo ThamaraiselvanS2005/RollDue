@@ -61,7 +61,7 @@ async function inspect(state) {
       });
   }
   await p.setViewportSize({ width: 320, height: 850 });
-  await p.evaluate(() => (document.documentElement.style.fontSize = "24px"));
+  await p.evaluate(() => (document.documentElement.style.fontSize = "32px"));
   let zoom = await p.evaluate(
     () => document.documentElement.scrollWidth - innerWidth,
   );

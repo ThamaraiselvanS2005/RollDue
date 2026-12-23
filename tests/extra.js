@@ -76,7 +76,14 @@ await hide();
 await click("Add person");
 await p.getByLabel("Name or unique nickname").fill("Meera");
 await click("Save person");
-await p.getByText(/Add a label/).waitFor();
+await p
+  .getByRole("alert")
+  .filter({ hasText: /unique name/ })
+  .waitFor();
+assert.equal(
+  await p.getByLabel("Name or unique nickname").getAttribute("aria-invalid"),
+  "true",
+);
 await p.getByLabel("Name or unique nickname").fill("Meera (team)");
 await click("Save person");
 await hide();

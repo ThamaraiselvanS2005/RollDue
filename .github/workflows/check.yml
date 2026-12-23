@@ -106,3 +106,4 @@ jobs:
         run: |
           curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 "$PUBLIC_URL" -o /dev/null
           node tests/pages.js
+          node tests/demo.js
