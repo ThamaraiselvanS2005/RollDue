@@ -1,6 +1,6 @@
 # Roadmap
 
-## Before a stable 1.1 release
+## After 1.1.0
 
 Run the Realme and TalkBack checklist. Observe first-time users and address blockers in receipt terminology and backup recovery. Repeat performance runs with realistic storage pressure and different image dimensions. Verify the rights and provenance of distributed artwork.
 

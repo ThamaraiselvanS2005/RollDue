@@ -1,6 +1,6 @@
 {
   "name": "rolldue",
-  "version": "1.1.0-rc.1",
+  "version": "1.1.0",
   "description": "Local-first event photo planning, review and collection",
   "scripts": {
     "test": "node --test tests/*.test.js",

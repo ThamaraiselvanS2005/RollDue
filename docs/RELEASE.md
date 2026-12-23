@@ -1,6 +1,6 @@
-# RollDue 1.1.0-rc.1
+# RollDue 1.1.0
 
-Unpublished candidate. The latest tagged source release remains v1.0.0 at d502147. Before this upgrade main was four commits ahead, at d9aac78. The [archive check](https://github.com/ThamaraiselvanS2005/RollDue/actions/runs/51260073724) verified the published ZIP against its release digest and checked its entries. It contains a web build and portable HTML. Use the separate tag source archives for source comparison.
+The previous tagged release was v1.0.0 at d502147. Before this upgrade main was four commits ahead, at d9aac78. The [archive check](https://github.com/ThamaraiselvanS2005/RollDue/actions/runs/51260073724) verified the published ZIP against its release digest and checked its entries. It contains a web build and portable HTML. Use the separate tag source archives for source comparison.
 
 ## Release notes
 
@@ -20,7 +20,7 @@ The Check RollDue workflow produces a short-lived **RollDue-candidate** artifact
 
 Settings → Pages uses GitHub Actions. Only main in the upstream repository can deploy after verification and three-engine compatibility jobs. Pull requests receive read-only checks. A final anonymous test exercises Pages, the demo and recovery. Fork maintainers must update the repository guard and public URL before enabling Pages.
 
-## Release gates and rollback
+## Checklist for future releases and rollback
 
 - [ ] Review clean main logs, public offline smoke tests and the candidate archive checksums.
 - [ ] Complete [physical Android checks](ANDROID.md), manual accessibility review and the [trial](TRIAL.md). Document outstanding limitations.

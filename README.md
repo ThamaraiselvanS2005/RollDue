@@ -60,7 +60,7 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/). Stop with Ctrl+C. The packaged we
 
 ## For contributors
 
-React renders the event views. Pure JavaScript handles shot matching and scheduling. IndexedDB stores events and media, workers prepare previews, and a scoped service worker caches the application. Recent Chromium, Firefox and WebKit engines run in CI. Camera, file sharing, memory limits and installation vary by device. Physical Android validation is pending.
+React renders the event views. Pure JavaScript handles shot matching and scheduling. IndexedDB stores events and media, workers prepare previews, and a scoped service worker caches the application. Recent Chromium, Firefox and WebKit engines run in CI. Camera, file sharing, memory limits and installation vary by device. The first eight Realme P3 Ultra checks passed. See [remaining hardware checks](docs/ANDROID.md).
 
 - [Architecture](docs/ARCHITECTURE.md) · [Reusable event API](docs/API.md) · [Tests and performance](docs/TESTING.md)
 - [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)

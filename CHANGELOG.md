@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased · 1.1.0-rc.1
+## 1.1.0 · 23 December 2026
 
 - Added an isolated College Farewell demo, offline reset and an English message catalog.
 - Distinguished outside receipts, missing photos, original storage and linked previews. Preserved delivery history after removing local files.

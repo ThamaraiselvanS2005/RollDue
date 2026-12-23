@@ -1,6 +1,6 @@
 # Realme P3 Ultra field check
 
-Status **pending**. Chromium touch, camera mocks and WebKit are browser simulations. Test in a fresh Chrome profile with the demo and synthetic files. Record Android, Chrome, available space, date and build. Keep personal media out of reports.
+Status **partially tested**. The owner reported passing checks 1–8 on a Realme P3 Ultra, through tracking a receipt outside the app. Checks 9–15 were skipped, covering attachment, camera, gallery performance, face detection, backup restore, offline use and broader UI testing. Chromium touch, camera mocks and WebKit are browser simulations. Test in a fresh Chrome profile with the demo and synthetic files. Record Android, Chrome, available space, date and build. Keep personal media out of reports.
 
 1. Open [RollDue](https://thamaraiselvans2005.github.io/RollDue/), wait for the first complete load and install from Chrome. Inspect icon cropping, standalone launch and system bars.
 2. Try the demo and reset it. Exit. Plan a temporary event and a saved event. Use Android Back in a dialog and rotate the display. Check dark mode, large text, keyboard and TalkBack announcements.
