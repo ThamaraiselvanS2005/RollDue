@@ -40,3 +40,9 @@ All batches finished with zero failed files and no external requests. The candid
 A separate ten-file probe reused the public icon with unique trailing bytes. Duplicate reimport took 47 → 69 ms, 16 scheduled scroll frames 260 → 256 ms, local negative detection 1027 → 1280 ms, ZIP preparation 73 → 85 ms, offline reopening 81 → 80 ms and restore 73 → 154 ms. The backup now checks more bytes. This small probe does not measure identity accuracy, sustained scrolling or large-archive peak RAM. Raw [baseline](perf-before.json) and [candidate](perf-after.json) data are included.
 
 Older reports dated 22 December, including TEST-RESULTS.json, layout records and branding audits, describe earlier builds. Use the [main workflow](https://github.com/ThamaraiselvanS2005/RollDue/actions/workflows/check.yml?query=branch%3Amain) for current deployment evidence.
+
+## Countdown benchmark
+
+Run `node tests/countdown-bench.js` with Node 24. This synthetic event has 40 wishes, 10 people and 500 photo records. After five warm-up ticks it compares 60 paired ticks, alternating the order and checking identical output. A local run measured median 2.20 ms for full recomputation and 0.095 ms when reusing prepared evidence (95th percentile 9.11 and 0.67 ms). These figures cover the scheduling functions only. Initial preparation, React rendering, decoding, storage and physical phone performance are outside the measurement.
+
+Home and Check prepare evidence once per event snapshot. Each tick still updates availability, deadlines, time budgets and order. A committed edit supplies a new event object and triggers fresh preparation. Callers that mutate data directly should use `queue` to recompute everything.

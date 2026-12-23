@@ -22,7 +22,16 @@ import {
   Camera,
   Check,
 } from "./ui";
-import { at, uid, queue, coverage, priorities, states } from "./engine";
+import {
+  at,
+  uid,
+  queue,
+  prepareQueue,
+  rankQueue,
+  coverage,
+  priorities,
+  states,
+} from "./engine";
 import { People } from "./plan";
 export function ImportBar() {
   let { imports, open } = useApp();
@@ -56,14 +65,12 @@ export function Checkup() {
     return () => clearInterval(id);
   }, [end]);
   now = end ? Date.now() : now;
-  let remaining = Math.max(0, (end - Date.now()) / 60000),
+  const { open: pending, done } = React.useMemo(() => prepareQueue(e), [e]);
+  let remaining = Math.max(0, (end - now) / 60000),
     mins = Math.ceil(remaining),
-    items = queue(e, now, remaining);
+    items = rankQueue(e, pending, now, remaining);
   let ready = items.filter((a) => a.ready),
     shown = all ? items : ready.slice(0, mins === 1 ? 1 : 3);
-  let done = e.wishes
-    .map((w) => coverage(e, w))
-    .filter((a) => ["Taken", "Skipped"].includes(a.status));
   let reviewed = e.photos.filter((p) => p.review).length,
     un = e.photos.length - reviewed;
   let rush = items.find(

@@ -145,13 +145,15 @@ export function coverage(e, w) {
           : "Wanted";
   return { w, restricted, matches, pending, status, ...totals };
 }
-export function queue(e, now = Date.now(), mins = 0) {
-  let open = e.wishes
-    .map((w) => coverage(e, w))
-    .filter((a) => ["Review", "Wanted"].includes(a.status));
-  return open
-    .map((a) => {
-      let { w } = a;
+// The app replaces an event on each committed change. Only the clock and
+// time budget need to be recomputed during countdown ticks.
+export function prepareQueue(e) {
+  const rows = e.wishes.map((w) => coverage(e, w));
+  const open = rows.filter((a) => ["Review", "Wanted"].includes(a.status));
+  return {
+    done: rows.filter((a) => ["Taken", "Skipped"].includes(a.status)),
+    open: open.map((a) => {
+      const { w } = a;
       let benefit = open.filter(
         ({ w: v }) =>
           v !== w &&
@@ -167,8 +169,16 @@ export function queue(e, now = Date.now(), mins = 0) {
           !v.instructions &&
           !v.link,
       ).length;
-      return { ...a, benefit, ...timing(e, w, now, mins) };
-    })
+      return { ...a, benefit };
+    }),
+  };
+}
+export function queue(e, now = Date.now(), mins = 0) {
+  return rankQueue(e, prepareQueue(e).open, now, mins);
+}
+export function rankQueue(e, open, now, mins = 0) {
+  return open
+    .map((a) => ({ ...a, ...timing(e, a.w, now, mins) }))
     .sort(
       (a, b) =>
         b.ready - a.ready ||

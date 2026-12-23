@@ -1,10 +1,11 @@
 import React from "react";
 import { B, Img, useApp, ArrowRight, find, Plus } from "./ui";
-import { queue } from "./engine";
+import { prepareQueue, rankQueue } from "./engine";
 export function Resume({ event }) {
   const { now, go, open } = useApp(),
     active = event.status === "Active";
-  let pending = queue(event, now),
+  const plan = React.useMemo(() => prepareQueue(event), [event]);
+  let pending = rankQueue(event, plan.open, now),
     first = pending.find((a) => a.ready);
   const empty = active && !event.wishes.length && !event.photos.length;
   let waiting = event.requests.filter((r) => !r.received).length;

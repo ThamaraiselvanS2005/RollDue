@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Reuse photo matches between timer ticks while recalculating deadlines. Clarify the suggested one-minute target for someone marked as leaving soon.
 
 - Show the app version, live update status and manual update checks in Settings. Identical builds reuse the same worker. Shared demo URLs open offline even with extra query parameters.
 - Guide empty events, highlight temporary sessions and clear filters from the results view.

@@ -124,7 +124,7 @@ export function timing(e, w, now, mins) {
             (constraint === "Time left"
               ? " · "
               : constraint.endsWith("soon")
-                ? " · about "
+                ? " · aim to finish within "
                 : " in ") +
             (remaining < 60
               ? remaining + " sec"
