@@ -13,7 +13,7 @@
 [![Code license MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Node 24](https://img.shields.io/badge/build-Node%2024-356442)](.node-version)
 
-![RollDue home with event planning and photo review actions](docs/screens/desktop.jpg)
+![RollDue home with event planning and photo review actions](docs/screens/desktop-dark.png)
 
 ## Try a farewell in a minute
 
@@ -27,7 +27,7 @@ Ravi leaves in a few minutes. Jo has the class photo. The photo at the gate arri
 
 The demo uses fictional names and a generated postcard. Reset or exit any time. No login or personal photos required.
 
-<img src="docs/screens/mobile.jpg" width="30%" alt="Demo event plan"> <img src="docs/screens/departure.jpg" width="30%" alt="Departure check with a time budget"> <img src="docs/screens/gallery.jpg" width="30%" alt="Gallery with a fictional postcard">
+<img src="docs/screens/mobile-dark.png" width="30%" alt="Demo event plan"> <img src="docs/screens/departure-dark.png" width="30%" alt="Departure check with a time budget"> <img src="docs/screens/gallery-dark.png" width="30%" alt="Gallery with a fictional postcard">
 
 **Taken** records a shot. **Received outside RollDue** means a copy reached you elsewhere. Choose **Attach received photo** or **Use gallery** to connect a file. One file may support several compatible wishes. Review the people and details before relying on a match. Finishing an event leaves open wishes visible and you can reopen it.
 
