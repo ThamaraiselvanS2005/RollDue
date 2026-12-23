@@ -1,4 +1,7 @@
-<img src="src/brand/horizontal.webp" width="260" alt="RollDue — Before We Leave">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="src/brand/horizontal-dark.webp">
+  <img src="src/brand/horizontal.webp" width="260" alt="RollDue — Before We Leave">
+</picture>
 
 # RollDue
 
