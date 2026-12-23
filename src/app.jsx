@@ -232,7 +232,7 @@ function App() {
     dark,
     theme: () => {
       try {
-        localStorage.theme = dark ? "light" : "dark";
+        localStorage[location.hostname.endsWith(".github.io") ? "rolldue.theme" : "theme"] = dark ? "light" : "dark";
       } catch {}
       D(!dark);
     },
@@ -542,7 +542,7 @@ createRoot(document.getElementById("root")).render(<App />);
 
 function safeTheme() {
   try {
-    return localStorage.theme;
+    return localStorage[location.hostname.endsWith(".github.io") ? "rolldue.theme" : "theme"];
   } catch {
     return null;
   }

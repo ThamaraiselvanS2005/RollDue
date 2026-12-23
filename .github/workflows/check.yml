@@ -24,14 +24,6 @@ jobs:
       - run: node tests/illustrations.js
       - run: node tests/brand.js
       - run: node tests/install.js
-      - name: Save tested Hosting build
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ROLLDUE_FIREBASE_PROJECT != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: hosting
-          path: dist/
-          retention-days: 1
-          if-no-files-found: error
       - run: node tests/recovery.js
       - run: node tests/migration.js
       - run: node tests/changes.js
@@ -40,38 +32,57 @@ jobs:
       - run: node tests/tabs.js
       - run: node tests/device.js
       - run: node tests/roundtrip.js
+      - run: node tests/pages.js
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
 
-  deploy:
-    needs: verify
-    if: github.repository == 'ThamaraiselvanS2005/RollDue' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ROLLDUE_FIREBASE_PROJECT != '' && vars.ROLLDUE_WIF_PROVIDER != '' && vars.ROLLDUE_DEPLOYER != ''
+  compatibility:
     runs-on: ubuntu-latest
-    concurrency:
-      group: rolldue-production
-      cancel-in-progress: false
-    permissions:
-      contents: read
-      id-token: write
-    env:
-      PROJECT_ID: ${{ vars.ROLLDUE_FIREBASE_PROJECT }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - uses: actions/download-artifact@v4
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: ALL_ENGINES=1 node tests/pages.js
+
+  deploy:
+    needs: [verify, compatibility]
+    if: github.repository == 'ThamaraiselvanS2005/RollDue' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+
+  public-test:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          name: hosting
-          path: dist
-      - run: npm install -g firebase-tools@15
-      - name: Check deployment target
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Verify anonymous access and offline use
+        env:
+          PUBLIC_URL: https://thamaraiselvans2005.github.io/RollDue/
+          ALL_ENGINES: "1"
         run: |
-          [[ "$PROJECT_ID" =~ ^rolldue(-[a-z0-9-]+)?$ ]]
-          test -s dist/index.html && test -s dist/sw.js
-      - uses: google-github-actions/auth@v3
-        with:
-          workload_identity_provider: ${{ vars.ROLLDUE_WIF_PROVIDER }}
-          service_account: ${{ vars.ROLLDUE_DEPLOYER }}
-          project_id: ${{ vars.ROLLDUE_FIREBASE_PROJECT }}
-      - run: firebase deploy --only hosting --project "$PROJECT_ID" --non-interactive
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 "$PUBLIC_URL" -o /dev/null
+          node tests/pages.js

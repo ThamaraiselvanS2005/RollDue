@@ -149,7 +149,7 @@ export function Preferences() {
             try {
               await wipe();
               try {
-                localStorage.removeItem("theme");
+                localStorage.removeItem(location.hostname.endsWith(".github.io") ? "rolldue.theme" : "theme");
               } catch {}
               if (typeof BroadcastChannel !== "undefined")
                 new BroadcastChannel("rolldue-reset").postMessage("cleared");

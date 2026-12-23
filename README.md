@@ -1,5 +1,7 @@
 # RollDue
 
+[Open RollDue](https://thamaraiselvans2005.github.io/RollDue/) · [Deployment and browser tests](https://github.com/ThamaraiselvanS2005/RollDue/actions/workflows/check.yml)
+
 [![Check RollDue](https://github.com/ThamaraiselvanS2005/RollDue/actions/workflows/check.yml/badge.svg)](https://github.com/ThamaraiselvanS2005/RollDue/actions/workflows/check.yml) · [Releases](https://github.com/ThamaraiselvanS2005/RollDue/releases)
 
 [Marigold update and test coverage](docs/BRANDING.md) · [Nunito licence](docs/licenses/Nunito-OFL.txt)
@@ -33,38 +35,15 @@ Open [the local app](http://127.0.0.1:4173/). Keep the terminal open while using
 5. If a friend took it, choose **Taken on another phone** and record the owner. Review or edit the request before sharing. When it arrives choose **Attach received photo**, confirm tags and any moment, then **Confirm received copy**. A wrong attachment can be unlinked. The recorded historical shot remains separate.
 6. In **Memories**, find groups of similar pictures, favourite a shot, choose a cover or set a manual album on a selection. Export selected files, favourites or matches by wish. Use **Print or save PDF** for the checklist where your browser supports it.
 
-## Firebase Hosting
+## GitHub Pages and Android
 
-Use a separate RollDue Spark project for static Hosting. The GitHub workflow builds and tests the app before publishing the tested dist directory. Deployment stays disabled until these repository variables are configured.
+Open [RollDue](https://thamaraiselvans2005.github.io/RollDue/) in Chrome on Android. Wait for the initial download to finish, then use **Install app** or **Add to Home screen**. Reopen in airplane mode to check the cache before leaving for an event. Clearing site data removes local events and offline assets. Keep originals and export regular Event ZIP backups.
 
-- `ROLLDUE_FIREBASE_PROJECT` — new project's ID, either rolldue or rolldue followed by a hyphen and a unique suffix
-- `ROLLDUE_WIF_PROVIDER` — Google Workload Identity Federation provider resource name
-- `ROLLDUE_DEPLOYER` — dedicated Hosting deployment service account email
+No account, subscription, API key or application server is required. The app bundles its fonts, illustrations, templates, face detector and WebAssembly runtime. Optional name suggestions require a separate user-approved model download or local model file. See [model details](docs/MODELS.md).
 
-Restrict the provider to this repository, its owner and the main branch. Grant the deployment account Hosting permissions only on the RollDue project. No long-lived service account key is stored in the repository. Push to main or manually run Check RollDue on main after setup. Pull requests only run verification.
+**Moving from another address or device?** Export each Event ZIP from the old copy, import it here and check your photos and wishes before retiring the old copy. Browser storage does not sync across origins. GitHub Pages sites under the same hostname share browser storage, even with different project paths. For sensitive events use an isolated local installation on a dedicated origin.
 
-## Cloudflare Pages deployment
-
-Import this repository in Cloudflare Pages using the GitHub integration. Select only RollDue when granting repository access. Use the following settings.
-
-| Setting | Value |
-|---|---|
-| Production branch | `main` |
-| Framework preset | None |
-| Root directory | Repository root |
-| Build command | `npm test && npm run build` |
-| Output directory | `dist` |
-| Node.js | 24, pinned in `.node-version` |
-
-No application secrets are required. Pages reads the headers in `public/_headers` at deployment. Open the assigned HTTPS URL in a signed-out browser and check installation and offline reopening before sharing it. Use the production URL consistently. A new domain has separate browser storage. Export an Event ZIP from the old address and import it at the new one to transfer an event.
-
-## Android installation and hosting
-
-Use a dedicated HTTPS origin you control to serve the entire contents of dist. No server-side application is required. Keep relative paths and the service worker scope intact. Serve WASM as application/wasm and the manifest as application/manifest+json. Use the CSP in serve.js. Revalidate sw.js and the HTML on each request. Avoid third-party analytics and URL rewriting of missing assets. The hosted app has a separate origin from the HTML file. See the [Android worksheet](docs/RollDue-Android-Testing.pdf).
-
-For private or sensitive events, use a dedicated origin with no unrelated websites or scripts. Paths on a shared host do not provide separate browser-storage security boundaries.
-
-On Android open your hosted HTTPS address in Chrome. Let the first online load finish. Choose Install app or Add to Home screen in the browser menu, or use the prompt in Settings when available. Open once, close and reopen offline to verify caching. A file URL or a Windows loopback address on another device cannot install this PWA. This archive contains no APK. Updates wait for old tabs to close. Export temporary sessions first.
+In **Settings → Pages**, select **GitHub Actions**. The [workflow](.github/workflows/check.yml) checks pushes and pull requests, publishes only the tested dist directory from main in this repository and tests the public address. Deployment uses GitHub's built-in permissions. For a fork, update the repository guard and public URL. For local subpath checks after building, run `npx playwright install chromium firefox webkit` then `ALL_ENGINES=1 node tests/pages.js` in a POSIX shell.
 
 ## Build and test
 

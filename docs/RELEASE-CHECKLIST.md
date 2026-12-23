@@ -17,7 +17,7 @@
 
 ## Access and verification
 
-[https://rolldue.cifera-3832.chatgpt.site](https://rolldue.cifera-3832.chatgpt.site) uses the owning ChatGPT account. No second credential, workspace group or external tester was added. Signed-out checks returned 401. The online access check cannot protect previously cached data on an unlocked device. Keep exported archives private. Use a dedicated browser profile.
+Historical deployment details omitted. See the [current public app and installation guide](../README.md).
 
 ## Completion by area
 

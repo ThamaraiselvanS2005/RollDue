@@ -10,7 +10,7 @@ Ready for an owner-led trial with test photos. Preserve originals and verify an 
 
 ## Hosting and data protection
 
-[Open the private site](https://rolldue.cifera-3832.chatgpt.site) using the owning ChatGPT account. Hosting reported a successful deployment of static commit d0c8105167a5c50258110035cfbe22c539278667. The site has one permitted owner, no groups and no external visitors. No service token was created. There was no public repository or paid hosting purchase.
+Historical deployment details omitted. See the [current public app and installation guide](../README.md).
 
 The cloud browser reached the sign-in page for RollDue. A fresh client received HTTP 401 for the root and all 19 build files on the first release. The updated release again refused the root, manifest and worker. This checks access before sign-in. Signed-in hosting behaviour remains unverified. The browser had no owner session. No account was added and no sign-in check was bypassed. Keep the device locked. Browser caches, local event data and downloaded archives can remain accessible on an unlocked device after sign-out.
 
