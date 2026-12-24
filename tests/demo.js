@@ -45,6 +45,8 @@ async function inspect(name) {
 try {
   await p.goto(root);
   await p.getByText("No events yet").waitFor();
+  const feedback = p.getByRole("complementary", { name: "Demo feedback" });
+  assert.equal(await feedback.count(), 0);
   await inspect("desktop");
   await button("Plan an Event").focus();
   await p.keyboard.press("Enter");
@@ -110,7 +112,18 @@ try {
     .locator(".tile img")
     .first()
     .evaluate((img) => img.decode());
+  await feedback.getByText("Reconnect to give feedback on GitHub.").waitFor();
+  assert.equal(await feedback.getByRole("link").count(), 0);
+  await ctx.setOffline(false);
+  const link = feedback.getByRole("link");
+  await link.waitFor();
+  assert.equal(
+    await link.getAttribute("href"),
+    "https://github.com/ThamaraiselvanS2005/RollDue/issues/new?template=demo.md",
+  );
+  assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
   await inspect("gallery");
+  await ctx.setOffline(true);
   await click("Reset demo");
   await p.getByText("Photo wishlist").waitFor();
   await click("Exit demo");
@@ -119,6 +132,7 @@ try {
     await p.getByText("College Farewell", { exact: true }).count(),
     0,
   );
+  assert.equal(await feedback.count(), 0);
   let duplicate = false;
   p.once("dialog", async (dialog) => {
     duplicate = dialog.message().includes("Same name and date");

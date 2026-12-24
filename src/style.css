@@ -1509,3 +1509,25 @@ progress::-moz-progress-bar {
     display: flex;
   }
 }
+
+.demoFeedback {
+  margin-block: 24px;
+  padding: 20px;
+  background: var(--soft);
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.demoFeedback p {
+  margin: 6px 0;
+}
+.demoFeedback a {
+  display: inline-block;
+  color: var(--ink);
+  font-weight: 700;
+  padding-block: 12px;
+  text-underline-offset: 3px;
+}
+.demoFeedback small {
+  display: block;
+  color: var(--ink);
+}

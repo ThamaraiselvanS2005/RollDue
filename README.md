@@ -28,6 +28,8 @@ Ravi leaves in a few minutes. Jo has the class photo. The photo at the gate arri
 2. **Check Before Leaving** prioritises shots that fit the time left. Mark a shot taken or record who has it.
 3. **Memories** shows local copies and outstanding requests. Review people manually, compare similar frames, pick favourites and export an Event ZIP.
 
+**One-minute usability test.** Choose **1 min**, then find the photo still held by a friend in Memories. [Tell us where you hesitated](https://github.com/ThamaraiselvanS2005/RollDue/issues/new?template=demo.md). GitHub reports are public. Please use fictional details only.
+
 The demo uses fictional names and a generated postcard. Reset or exit any time. No login or personal photos required.
 
 <img src="docs/screens/mobile-dark.png" width="30%" alt="Demo event plan"> <img src="docs/screens/departure-dark.png" width="30%" alt="Departure check with a time budget"> <img src="docs/screens/gallery-dark.png" width="30%" alt="Gallery with a fictional postcard">
